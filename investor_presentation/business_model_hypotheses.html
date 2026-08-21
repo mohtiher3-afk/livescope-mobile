@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #0F0E13;
+            color: #E9E0E4;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+        .content-box {
+            padding-top: 45px;
+            padding-left: 70px;
+            padding-right: 70px;
+        }
+        .category-tag {
+            font-size: 13px;
+            font-weight: 800;
+            color: #D2BCFF;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+        .slide-title {
+            font-size: 34px;
+            font-weight: 800;
+            color: #FFF8F8;
+            margin-bottom: 8px;
+        }
+        .slide-desc {
+            font-size: 16px;
+            color: #CDC3CD;
+            margin-bottom: 26px;
+        }
+        .columns-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+        .model-card {
+            background: #17151D;
+            border: 1px solid #282430;
+            border-radius: 24px;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 275px;
+        }
+        .card-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+        .card-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 50px;
+            letter-spacing: 0.5px;
+        }
+        .badge-b2c { background: #2E2538; color: #D2BCFF; }
+        .badge-partner { background: #113628; color: #76F7BA; }
+        .badge-hypo { background: #411219; color: #FFB1C0; }
+        .card-icon {
+            font-size: 20px;
+            color: #E9E0E4;
+        }
+        .card-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #FFF8F8;
+            margin-bottom: 10px;
+        }
+        .card-points {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .card-points li {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #CDC3CD;
+            position: relative;
+            padding-right: 14px;
+        }
+        .card-points li::before {
+            content: "•";
+            position: absolute;
+            right: 0;
+            color: #FFB1C0;
+            font-weight: bold;
+        }
+        .card-meta {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid #282430;
+            font-size: 12px;
+            color: #968D97;
+            font-weight: 600;
+        }
+        .method-banner {
+            background: #1B1822;
+            border: 1px solid #332A3E;
+            border-radius: 20px;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .method-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #D2BCFF;
+        }
+        .method-desc {
+            font-size: 13px;
+            color: #CDC3CD;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content-box">
+            <div class="category-tag">النموذج التجاري والتوسع</div>
+            <h2 class="slide-title">مسار القيمة: من عادة الاكتشاف إلى شراكات معتمدة</h2>
+            <p class="slide-desc">نبني نموذج العمل على مراحل منطقية تبدأ بإثبات قيمة المستخدم اليومية قبل تحميلها بفرضيات ربحية معقدة.</p>
+
+            <div class="columns-grid">
+                <div class="model-card">
+                    <div>
+                        <div class="card-header-row">
+                            <span class="card-badge badge-b2c">المرحلة 1: المستخدم</span>
+                            <i class="fa-solid fa-user-group card-icon"></i>
+                        </div>
+                        <div class="card-title">قيمة الاكتشاف والمتابعة</div>
+                        <ul class="card-points">
+                            <li>تجربة مجانية وفورية للتحقق من أي حساب عام بدون تسجيل.</li>
+                            <li>حفظ الحسابات في المفضلة لمتابعة حالة التوفر محليًا.</li>
+                            <li>بناء عادة استخدام يومية خفيفة وسريعة قبل الانتقال للبث.</li>
+                        </ul>
+                    </div>
+                    <div class="card-meta">الهدف: إثبات الاحتفاظ والتكرار اليومي</div>
+                </div>
+
+                <div class="model-card">
+                    <div>
+                        <div class="card-header-row">
+                            <span class="card-badge badge-partner">المرحلة 2: الشراكات</span>
+                            <i class="fa-solid fa-handshake card-icon"></i>
+                        </div>
+                        <div class="card-title">تكامل المزودين المعتمدين</div>
+                        <ul class="card-points">
+                            <li>ربط الخدمة الخلفية مع مزودي بيانات بث مرخصين.</li>
+                            <li>توجيه المشاهدين إلى قنوات البث الرسمية ومسارات التشغيل المصرحة.</li>
+                            <li>توفير بيانات مجمعة ومجهولة حول اهتمامات المشاهدة العامة.</li>
+                        </ul>
+                    </div>
+                    <div class="card-meta">الهدف: تأمين SLA وحقوق التشغيل الرسمية</div>
+                </div>
+
+                <div class="model-card">
+                    <div>
+                        <div class="card-header-row">
+                            <span class="card-badge badge-hypo">المرحلة 3: الدخل</span>
+                            <i class="fa-solid fa-chart-line card-icon"></i>
+                        </div>
+                        <div class="card-title">فرضيات تحقيق الدخل (للاختبار)</div>
+                        <ul class="card-points">
+                            <li>ميزات متقدمة للمتابعين كثيفي الاستخدام (تنبيهات فورية متعددة).</li>
+                            <li>أدوات للمبدعين للتحقق من ظهور البث العام لمتابعيهم.</li>
+                            <li>إحالات شركاء مرخصة ومصرح بها لحركة المرور المؤهلة.</li>
+                        </ul>
+                    </div>
+                    <div class="card-meta">الهدف: اختبار مسارات الدخل بعد ثبات القاعدة</div>
+                </div>
+            </div>
+
+            <div class="method-banner">
+                <div class="method-title"><i class="fa-solid fa-clipboard-check" style="margin-left: 8px;"></i> منهجية الطرح الاستثماري</div>
+                <div class="method-desc">لا نقدم أرقام إيرادات متوقعة مفبركة؛ نقدم خارطة طريق واضحة لاختبار الفرضيات تباعًا مع خفض المخاطر.</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #0F0E13;
+            color: #E9E0E4;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+        .content-box {
+            padding-top: 40px;
+            padding-left: 70px;
+            padding-right: 70px;
+        }
+        .category-tag {
+            font-size: 13px;
+            font-weight: 800;
+            color: #76F7BA;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+        .slide-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #FFF8F8;
+            margin-bottom: 6px;
+        }
+        .slide-desc {
+            font-size: 15px;
+            color: #CDC3CD;
+            margin-bottom: 22px;
+        }
+        .milestones-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+        .milestone-card {
+            background: #17151D;
+            border: 1px solid #282430;
+            border-radius: 22px;
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 290px;
+        }
+        .milestone-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .step-pill {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 50px;
+        }
+        .pill-done { background: #113628; color: #76F7BA; }
+        .pill-current { background: #411219; color: #FFB1C0; }
+        .pill-next { background: #2E2538; color: #D2BCFF; }
+        .milestone-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #FFF8F8;
+            margin-bottom: 8px;
+        }
+        .milestone-body {
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: #CDC3CD;
+        }
+        .milestone-target {
+            margin-top: 14px;
+            background: #1F1C26;
+            border: 1px solid #363040;
+            border-radius: 12px;
+            padding: 8px 10px;
+            font-size: 11px;
+            color: #E9E0E4;
+        }
+        .target-label {
+            font-weight: 700;
+            color: #D2BCFF;
+            margin-bottom: 2px;
+        }
+        .bottom-bar {
+            background: #24141E;
+            border: 1px solid #442232;
+            border-radius: 18px;
+            padding: 16px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .bottom-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #FFD9E0;
+        }
+        .bottom-text {
+            font-size: 13px;
+            color: #CDC3CD;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content-box">
+            <div class="category-tag">خارطة التنفيذ وخفض المخاطر</div>
+            <h2 class="slide-title">خفض المخاطر له ترتيب واضح وقابل للقياس</h2>
+            <p class="slide-desc">نتحرك وفق معالم هندسية وتشغيلية محددة تضمن صلابة الأساس القانوني والتقني قبل التوسع.</p>
+
+            <div class="milestones-grid">
+                <div class="milestone-card">
+                    <div>
+                        <div class="milestone-header">
+                            <span class="step-pill pill-done">المرحلة 1: مكتملة</span>
+                            <i class="fa-solid fa-check-circle" style="color: #76F7BA;"></i>
+                        </div>
+                        <div class="milestone-title">إثبات البنية والواجهة</div>
+                        <div class="milestone-body">بناء تطبيق Compose كامل، خدمة Node.js/TS، MockLiveProvider، وتطبيق لغة M3 Expressive مع تمرير الاختبارات وAPK.</div>
+                    </div>
+                    <div class="milestone-target">
+                        <div class="target-label">المخرج المتحقق</div>
+                        <div>حزمة APK + مصدر جاهز للتشغيل والتوسعة</div>
+                    </div>
+                </div>
+
+                <div class="milestone-card">
+                    <div>
+                        <div class="milestone-header">
+                            <span class="step-pill pill-current">المرحلة 2: الحالية</span>
+                            <i class="fa-solid fa-plug-circle-check" style="color: #FFB1C0;"></i>
+                        </div>
+                        <div class="milestone-title">اعتماد موفر البث الرسمي</div>
+                        <div class="milestone-body">التعاقد أو التكامل مع مزود بيانات مرخص لحالة LIVE وتأمين مسار تشغيل مصرح به واتفاقية مستوى خدمة (SLA).</div>
+                    </div>
+                    <div class="milestone-target">
+                        <div class="target-label">المخرج المستهدف</div>
+                        <div>AuthorizedLiveProvider متصل بيئة إنتاجية</div>
+                    </div>
+                </div>
+
+                <div class="milestone-card">
+                    <div>
+                        <div class="milestone-header">
+                            <span class="step-pill pill-next">المرحلة 3: القادمة</span>
+                            <i class="fa-solid fa-vial" style="color: #D2BCFF;"></i>
+                        </div>
+                        <div class="milestone-title">إطلاق تجريبي مغلق (Pilot)</div>
+                        <div class="milestone-body">اختبار مع 1,000 مستخدم نشط لقياس سرعة التحقق، ومعدل حفظ المفضلة، ونسبة العودة الأسبوعية (Cohort Retention).</div>
+                    </div>
+                    <div class="milestone-target">
+                        <div class="target-label">المخرج المستهدف</div>
+                        <div>إثبات الاحتفاظ الأسبوعي ورضا المستخدم</div>
+                    </div>
+                </div>
+
+                <div class="milestone-card">
+                    <div>
+                        <div class="milestone-header">
+                            <span class="step-pill pill-next">المرحلة 4: التوسع</span>
+                            <i class="fa-solid fa-rocket" style="color: #D2BCFF;"></i>
+                        </div>
+                        <div class="milestone-title">التنبيهات والشراكات</div>
+                        <div class="milestone-body">تفعيل الإشعارات الفورية الدورية عبر FCM، واختبار قنوات الشراكة B2B والتوزيع المعتمد مع المنصات.</div>
+                    </div>
+                    <div class="milestone-target">
+                        <div class="target-label">المخرج المستهدف</div>
+                        <div>نمو عضوي مستدام ونموذج دخل مثبت</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-bar">
+                <div class="bottom-title"><i class="fa-solid fa-shield-halved" style="margin-left: 8px;"></i> مبدأ الاستثمار المنضبط</div>
+                <div class="bottom-text">لا نتوسع في التكاليف التشغيلية قبل التحقق من كل مرحلة: اعتماد الموفر أولًا، ثم إثبات العادة، ثم التوسع.</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

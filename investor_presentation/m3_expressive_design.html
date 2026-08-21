@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #0F0E13;
+            color: #E9E0E4;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+        .content-box {
+            padding-top: 40px;
+            padding-left: 70px;
+            padding-right: 70px;
+        }
+        .category-tag {
+            font-size: 13px;
+            font-weight: 800;
+            color: #FFB1C0;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+        .slide-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #FFF8F8;
+            margin-bottom: 6px;
+        }
+        .slide-desc {
+            font-size: 15px;
+            color: #CDC3CD;
+            margin-bottom: 22px;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 24px;
+        }
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+        .pillar-card {
+            background: #17151D;
+            border: 1px solid #282430;
+            border-radius: 20px;
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .pillar-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .pillar-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #411219;
+            color: #FFB1C0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+        .pillar-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #FFF8F8;
+        }
+        .pillar-text {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #CDC3CD;
+        }
+        .pillar-impact {
+            margin-top: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #92FFD0;
+            background: #113628;
+            padding: 4px 8px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        .visual-panel {
+            background: #17151D;
+            border: 1px solid #282430;
+            border-radius: 24px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .panel-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #D2BCFF;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ref-image-wrapper {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #382267;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 220px;
+        }
+        .ref-image {
+            width: 440px;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+        .meta-caption {
+            margin-top: 10px;
+            font-size: 11px;
+            color: #968D97;
+            line-height: 1.4;
+        }
+        .bottom-strip {
+            margin-top: 16px;
+            background: #24141E;
+            border: 1px solid #442232;
+            border-radius: 16px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .strip-text {
+            font-size: 13px;
+            color: #FFD9E0;
+            font-weight: 600;
+        }
+        .strip-meta {
+            font-size: 12px;
+            color: #CDC3CD;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content-box">
+            <div class="category-tag">تجربة المستخدم ونظام التصميم</div>
+            <h2 class="slide-title">Material 3 Expressive يجعل الثقة مرئية وقابلة للقياس</h2>
+            <p class="slide-desc">تحويل الإرشادات الرسمية لـ M3 Expressive إلى تجربة أندرويد تختصر زمن الفهم وتميز الحالات الحرجة.</p>
+
+            <div class="main-layout">
+                <div class="pillars-grid">
+                    <div class="pillar-card">
+                        <div>
+                            <div class="pillar-header">
+                                <div class="pillar-icon"><i class="fa-solid fa-crown"></i></div>
+                                <div class="pillar-title">لحظة Hero مركزية</div>
+                            </div>
+                            <div class="pillar-text">حاوية رئيسية ممتدة للبحث والتحقق داخل primaryContainer توجه انتباه المستخدم للمهمة الأساسية فورًا.</div>
+                        </div>
+                        <div class="pillar-impact"><i class="fa-solid fa-arrow-down"></i> انخفاض زمن الفهم الأولي</div>
+                    </div>
+
+                    <div class="pillar-card">
+                        <div>
+                            <div class="pillar-header">
+                                <div class="pillar-icon" style="background: #2E2538; color: #D2BCFF;"><i class="fa-solid fa-palette"></i></div>
+                                <div class="pillar-title">أدوار ألوان عالية التباين</div>
+                            </div>
+                            <div class="pillar-text">وردي للبث والإجراء الرئيسي، وحاويات تحذيرية لحالة LIVE غير القابلة للتشغيل، وأخضر للنتائج الإيجابية.</div>
+                        </div>
+                        <div class="pillar-impact"><i class="fa-solid fa-check"></i> صفر التباس بين الحالات</div>
+                    </div>
+
+                    <div class="pillar-card">
+                        <div>
+                            <div class="pillar-header">
+                                <div class="pillar-icon" style="background: #113628; color: #76F7BA;"><i class="fa-solid fa-shapes"></i></div>
+                                <div class="pillar-title">مقياس أشكال متدرج</div>
+                            </div>
+                            <div class="pillar-text">حواف 40dp لحاوية البطل، و30dp لبطاقة LIVE، و22dp لعناصر القوائم، ودوائر للعلامات والشارات فقط.</div>
+                        </div>
+                        <div class="pillar-impact"><i class="fa-solid fa-layer-group"></i> هرمية بصرية واضحة</div>
+                    </div>
+
+                    <div class="pillar-card">
+                        <div>
+                            <div class="pillar-header">
+                                <div class="pillar-icon" style="background: #2A1724; color: #FFB1C0;"><i class="fa-solid fa-language"></i></div>
+                                <div class="pillar-title">دعم أصيل للعربية وRTL</div>
+                            </div>
+                            <div class="pillar-text">انعكاس متقن لاتجاه الواجهات مع طباعة سان سيريف عريضة ودعم الألوان الديناميكية على Android 12+.</div>
+                        </div>
+                        <div class="pillar-impact"><i class="fa-solid fa-mobile-screen"></i> جاهزية تامة للمنطقة</div>
+                    </div>
+                </div>
+
+                <div class="visual-panel">
+                    <div>
+                        <div class="panel-title"><i class="fa-solid fa-book-open"></i> المرجع البصري الرسمي</div>
+                        <div class="ref-image-wrapper">
+                            <img src="/home/ubuntu/livescope/investor_presentation/assets/material3_expressive_reference.jpg" class="ref-image" alt="Material 3 Expressive Design System Reference" />
+                        </div>
+                        <div class="meta-caption">مصدر المفهوم البصري: وثائق Material Design الرسمية لـ M3 Expressive وCompose Material 3 1.4.0.</div>
+                    </div>
+                    <div style="background: #100F15; padding: 12px 14px; border-radius: 12px; border: 1px solid #23202C;">
+                        <div style="font-size: 12px; color: #FFD9E0; font-weight: 700; margin-bottom: 2px;">تحديث BOM 2025.09.01</div>
+                        <div style="font-size: 11px; color: #CDC3CD;">تطبيق متوافق مع SDK 35 وAGP 8.7.3 دون كسر الاعتماديات الإنتاجية.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-strip">
+                <div class="strip-text"><i class="fa-solid fa-sparkles" style="margin-left: 8px;"></i> التصميم كميزة تنافسية</div>
+                <div class="strip-meta">LiveScope يدمج المتانة الهندسية مع أحدث معايير جوجل البصرية لتقديم واجهة قابلة للاعتماد.</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

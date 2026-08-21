@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: #0D0D12;
+        color: #F4F0F4;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .top-bar {
+        padding-top: 48px;
+        padding-left: 64px;
+        padding-right: 64px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .badge {
+        background: #FF2D55;
+        color: #FFFFFF;
+        font-size: 14px;
+        font-weight: 800;
+        padding: 6px 14px;
+        border-radius: 999px;
+        letter-spacing: 1px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .badge-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #FFFFFF;
+      }
+      .tagline {
+        color: #A09EAA;
+        font-size: 15px;
+        letter-spacing: 0.5px;
+      }
+      .hero-content {
+        padding-top: 24px;
+        padding-left: 64px;
+        padding-right: 64px;
+      }
+      .main-title {
+        font-size: 64px;
+        font-weight: 900;
+        line-height: 1.15;
+        color: #FFFFFF;
+        margin-bottom: 16px;
+      }
+      .highlight {
+        color: #FF2D55;
+      }
+      .subtitle {
+        font-size: 26px;
+        font-weight: 400;
+        color: #CAC5D0;
+        max-width: 860px;
+        line-height: 1.4;
+      }
+      .meta-grid {
+        padding-top: 24px;
+        padding-left: 64px;
+        padding-right: 64px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .meta-card {
+        background: #17171F;
+        border: 1px solid #282834;
+        border-radius: 12px;
+        padding: 16px 20px;
+      }
+      .meta-label {
+        font-size: 13px;
+        color: #8E8A99;
+        margin-bottom: 6px;
+      }
+      .meta-value {
+        font-size: 17px;
+        font-weight: 700;
+        color: #FFFFFF;
+      }
+      .footer-bar {
+        padding-top: 20px;
+        padding-left: 64px;
+        padding-right: 64px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #22222E;
+        color: #6C6878;
+        font-size: 13px;
+      }
+    </style>
+</head>
+<body>
+  <div class="slide-container">
+    <div class="top-bar">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>LIVESCOPE 0.1.0</span>
+      </div>
+      <div class="tagline">تقرير هندسي وتنفيذي للمشروع</div>
+    </div>
+
+    <div class="hero-content">
+      <h1 class="main-title">LiveScope <span class="highlight">للبث المباشر</span></h1>
+      <p class="subtitle">تطبيق أندرويد متكامل وخدمة خلفية آمنة لمتابعة حالة البث العام عبر مزود معتمد وبشفافية كاملة.</p>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <div class="meta-label">العميل المستهدف</div>
+        <div class="meta-value">Android 10+ (Kotlin & Compose)</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">الخدمة الخلفية</div>
+        <div class="meta-value">Node.js / TypeScript / Express</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">حالة المشروع</div>
+        <div class="meta-value">مكتمل، مختبر، وحزمة APK مبنية</div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <span>معمارية منفصلة · التزام تام بالامتثال · لا جمع لبيانات الدخول</span>
+      <span>Aug 2026</span>
+    </div>
+  </div>
+</body>
+</html>

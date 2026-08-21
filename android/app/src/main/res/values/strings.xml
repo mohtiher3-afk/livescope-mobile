@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">LiveScope</string>
+    <string name="recording_channel_name">تسجيل الشاشة</string>
+    <string name="recording_channel_description">إشعار ظاهر أثناء تسجيل الشاشة محليًا.</string>
+    <string name="recording_notification_title">LiveScope يسجل الشاشة</string>
+    <string name="recording_notification_text">اضغط لإدارة التسجيل أو أوقفه من هنا.</string>
+    <string name="stop_recording">إيقاف التسجيل</string>
+</resources>

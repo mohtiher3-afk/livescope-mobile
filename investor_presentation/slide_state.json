@@ -1,0 +1,125 @@
+{
+  "project_info": {
+    "title": "LiveScope — Pitch Deck",
+    "created": 1787287315.195,
+    "last_updated": 1787287423.256,
+    "total_slides": 11
+  },
+  "slides": [
+    {
+      "id": "cover",
+      "state": "edited",
+      "pageNum": 1
+    },
+    {
+      "id": "problem",
+      "state": "edited",
+      "pageNum": 2
+    },
+    {
+      "id": "solution",
+      "state": "edited",
+      "pageNum": 3
+    },
+    {
+      "id": "user_flow",
+      "state": "edited",
+      "pageNum": 4
+    },
+    {
+      "id": "traction_and_demo",
+      "state": "edited",
+      "pageNum": 5
+    },
+    {
+      "id": "m3_expressive_design",
+      "state": "edited",
+      "pageNum": 6
+    },
+    {
+      "id": "compliance_and_moat",
+      "state": "edited",
+      "pageNum": 7
+    },
+    {
+      "id": "business_model_hypotheses",
+      "state": "edited",
+      "pageNum": 8
+    },
+    {
+      "id": "derisking_and_milestones",
+      "state": "edited",
+      "pageNum": 9
+    },
+    {
+      "id": "funding_and_ask",
+      "state": "edited",
+      "pageNum": 10
+    },
+    {
+      "id": "closing",
+      "state": "edited",
+      "pageNum": 11
+    }
+  ],
+  "outline": [
+    {
+      "id": "cover",
+      "title": "LiveScope — Pitch Deck",
+      "summary": "شريحة الغلاف الاستثمارية: العنوان والهوية والرسالة الأساسية للاكتشاف الموثوق للبث العام."
+    },
+    {
+      "id": "problem",
+      "title": "فجوة الاكتشاف تسبق المشاهدة",
+      "summary": "توضيح المشكلة: صعوبة معرفة حالة LIVE وحالة التشغيل المعتمد بدون إهدار الوقت.",
+      "image_plan": "/home/ubuntu/upload/search_images/FegznNuMKpR2.jpg - Live streaming app dark UI mockup matches user experience and interface description"
+    },
+    {
+      "id": "solution",
+      "title": "تحويل اسم المبدع إلى قرار موثوق",
+      "summary": "القيمة والحل: التحقق من الحالة وعرض التشغيل فقط عند توفر مصدر مصرح."
+    },
+    {
+      "id": "user_flow",
+      "title": "التجربة: ابحث، افهم، احفظ، وعُد",
+      "summary": "تسلسل تجربة المستخدم وعادة المتابعة المتكررة عبر المفضلة والسجل."
+    },
+    {
+      "id": "traction_and_demo",
+      "title": "المنتج التطويري مكتمل ومتحقق",
+      "summary": "التقدم التقني الفعلي: تطبيق Android وخدمة خلفية واختبارات ناجحة وAPK تجريبي."
+    },
+    {
+      "id": "m3_expressive_design",
+      "title": "Material 3 Expressive يجعل الثقة مرئية",
+      "summary": "تطبيق لغة التصميم الرسمية: لحظة Hero، تباين عالي، طباعة مؤكدة، وأشكال متدرجة."
+    },
+    {
+      "id": "compliance_and_moat",
+      "title": "الامتثال كعنصر حماية وخفض مخاطر",
+      "summary": "معمارية حماية الخصوصية وغياب بيانات الاعتماد وعزل موفر البيانات."
+    },
+    {
+      "id": "business_model_hypotheses",
+      "title": "مسار القيمة ونموذج العمل المقترح",
+      "summary": "فرضيات القيمة والشراكات ومسارات الدخل المترتبة على ثبات التجربة والامتثال."
+    },
+    {
+      "id": "derisking_and_milestones",
+      "title": "خارطة خفض المخاطر والمعالم القابلة للقياس",
+      "summary": "تسلسل الإنجاز: اعتماد الموفر، الاختبار المغلق، التنبيهات، والشراكات."
+    },
+    {
+      "id": "funding_and_ask",
+      "title": "استخدام التمويل المطلوب والخطوة التالية",
+      "summary": "أولويات استخدام رأس المال وجاهزية الإطلاق والدعوة للنقاش.",
+      "image_plan": "Use a suitable image if needed"
+    },
+    {
+      "id": "closing",
+      "title": "LiveScope — ختام العرض الاستثماري",
+      "summary": "شريحة الختام ودعوة المستثمرين لمناقشة الخطوة التالية.",
+      "image_plan": "Use a suitable image if needed"
+    }
+  ]
+}

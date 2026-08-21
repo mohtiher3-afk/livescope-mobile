@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: #0D0D12;
+        color: #F4F0F4;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .header-area {
+        padding-top: 40px;
+        padding-left: 60px;
+        padding-right: 60px;
+      }
+      .section-badge {
+        color: #FF2D55;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .page-title {
+        font-size: 40px;
+        font-weight: 900;
+        color: #FFFFFF;
+      }
+      .content-area {
+        padding-top: 24px;
+        padding-left: 60px;
+        padding-right: 60px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .flow-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .flow-step {
+        background: #17171F;
+        border: 1px solid #282834;
+        padding: 16px;
+        position: relative;
+      }
+      .step-tag {
+        font-size: 11px;
+        font-weight: 800;
+        color: #FF2D55;
+        margin-bottom: 6px;
+      }
+      .step-title {
+        font-size: 17px;
+        font-weight: 800;
+        color: #FFFFFF;
+        margin-bottom: 8px;
+      }
+      .step-body {
+        font-size: 13px;
+        color: #A6A2B3;
+        line-height: 1.45;
+      }
+      .provider-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .provider-box {
+        background: #17171F;
+        border: 1px solid #282834;
+        padding: 18px 22px;
+      }
+      .provider-header {
+        font-size: 16px;
+        font-weight: 800;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .mock-color { color: #38BDF8; }
+      .auth-color { color: #A78BFA; }
+      .provider-desc {
+        font-size: 13px;
+        color: #CAC5D0;
+        line-height: 1.5;
+      }
+      .footer-strip {
+        padding-top: 20px;
+        padding-left: 60px;
+        padding-right: 60px;
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid #22222E;
+        font-size: 12px;
+        color: #6C6878;
+      }
+    </style>
+</head>
+<body>
+  <div class="slide-container">
+    <div class="header-area">
+      <div class="section-badge">المعمارية التقنية</div>
+      <h2 class="page-title">تدفق أحادي للبيانات وعزل أمني على مستوى الخادم</h2>
+    </div>
+
+    <div class="content-area">
+      <div class="flow-grid">
+        <div class="flow-step">
+          <div class="step-tag">01 · UI LAYER</div>
+          <div class="step-title">Jetpack Compose</div>
+          <div class="step-body">واجهات تصريحية تتفاعل مع الحالة وتعرض النتائج بدون الوصول لمصادر خارجية مباشرة.</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-tag">02 · STATE LAYER</div>
+          <div class="step-title">ViewModel & StateFlow</div>
+          <div class="step-body">إدارة الحالة والتحقق من صحة المدخلات والتنسيق بين الشبكة وقاعدة بيانات Room.</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-tag">03 · REPOSITORY</div>
+          <div class="step-title">LiveRepository</div>
+          <div class="step-body">تجريد كامل لمصادر البيانات المحلية وعميل Retrofit المتصل بخدمة LiveScope فقط.</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-tag">04 · BACKEND API</div>
+          <div class="step-title">Express & Security</div>
+          <div class="step-body">حماية الطلبات، التحقق، التخزين المؤقت القصير، والتوجيه للمزود المناسب.</div>
+        </div>
+      </div>
+
+      <div class="provider-split">
+        <div class="provider-box">
+          <div class="provider-header mock-color">
+            <i class="fa-solid fa-flask"></i>
+            <span>MockLiveProvider (بيئة التطوير الحالية)</span>
+          </div>
+          <div class="provider-desc">
+            بيانات تجريبية واضحة ومحددة محليًا تحاكي الحسابات المباشرة، الحسابات غير المتصلة، الحسابات غير الموجودة، وفشل الاتصال دون الاتصال بمنصة TikTok.
+          </div>
+        </div>
+
+        <div class="provider-box">
+          <div class="provider-header auth-color">
+            <i class="fa-solid fa-plug-circle-check"></i>
+            <span>AuthorizedLiveProvider (واجهة الربط المستقبلي)</span>
+          </div>
+          <div class="provider-desc">
+            طبقة مصممة لاستقبال واجهات الشركاء أو المزود المعتمد رسميًا مع التحقق من صحة رابط التشغيل وأمان HTTPS قبل إعادته لتطبيق أندرويد.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-strip">
+      <span>LiveScope Architecture & Executive Review</span>
+      <span>05 / 09</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #0F0E13;
+            color: #E9E0E4;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+        .content-box {
+            padding-top: 45px;
+            padding-left: 70px;
+            padding-right: 70px;
+        }
+        .category-tag {
+            font-size: 13px;
+            font-weight: 800;
+            color: #76F7BA;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+        .slide-title {
+            font-size: 34px;
+            font-weight: 800;
+            color: #FFF8F8;
+            margin-bottom: 8px;
+        }
+        .slide-desc {
+            font-size: 16px;
+            color: #CDC3CD;
+            margin-bottom: 26px;
+        }
+        .pipeline-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .step-card {
+            background: #17151D;
+            border: 1px solid #282430;
+            border-radius: 22px;
+            padding: 22px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 250px;
+        }
+        .step-num {
+            font-size: 12px;
+            font-weight: 900;
+            color: #FFB1C0;
+            background: #411219;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .step-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #FFF8F8;
+            margin-bottom: 8px;
+        }
+        .step-body {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #CDC3CD;
+        }
+        .badge-bottom {
+            margin-top: 14px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #D2BCFF;
+            background: #2E2538;
+            padding: 6px 10px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+        .value-footer {
+            background: linear-gradient(90deg, #1A2720 0%, #151F28 100%);
+            border: 1px solid #234735;
+            border-radius: 20px;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .value-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #92FFD0;
+        }
+        .value-desc {
+            font-size: 14px;
+            color: #CDC3CD;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content-box">
+            <div class="category-tag">حل LiveScope وقيمته</div>
+            <h2 class="slide-title">تحويل اسم المبدع إلى قرار موثوق في ثوانٍ</h2>
+            <p class="slide-desc">بنية منضبطة تفصل التحقق عن التشغيل، وتلغي الغموض دون ادعاء قدرات غير مدعومة رسميًا.</p>
+
+            <div class="pipeline-grid">
+                <div class="step-card">
+                    <div>
+                        <div class="step-num">01</div>
+                        <div class="step-title">تنظيف وتطبيع المدخل</div>
+                        <div class="step-body">يقبل اسم المستخدم العام مع @ أو بدونها، ويتحقق من الصيغة محليًا قبل أي طلب شبكة.</div>
+                    </div>
+                    <div class="badge-bottom"><i class="fa-solid fa-check"></i> فحص محلي فوري</div>
+                </div>
+                <div class="step-card">
+                    <div>
+                        <div class="step-num">02</div>
+                        <div class="step-title">تحقق عبر موفر معزول</div>
+                        <div class="step-body">يرسل الطلب لخدمة خلفية آمنة تطبق التخزين المؤقت وتحد من الطلبات وتستعلم من LiveProvider.</div>
+                    </div>
+                    <div class="badge-bottom"><i class="fa-solid fa-shield"></i> Caching & Rate-Limit</div>
+                </div>
+                <div class="step-card">
+                    <div>
+                        <div class="step-num">03</div>
+                        <div class="step-title">حالة واضحة وموثقة</div>
+                        <div class="step-body">عرض نتيجة فورية: LIVE، غير متصل، غير موجود، مع وقت آخر فحص بدقة بالغة.</div>
+                    </div>
+                    <div class="badge-bottom"><i class="fa-solid fa-clock"></i> شفافية التوقيت</div>
+                </div>
+                <div class="step-card">
+                    <div>
+                        <div class="step-num">04</div>
+                        <div class="step-title">تشغيل مصرح أو مسار رسمي</div>
+                        <div class="step-body">تشغيل مشغل Media3 فقط إذا وفر المزود رابطًا مصرحًا به؛ وإلا يظهر زر فتح المصدر الرسمي.</div>
+                    </div>
+                    <div class="badge-bottom"><i class="fa-solid fa-lock"></i> امتثال تشغيلي كامل</div>
+                </div>
+            </div>
+
+            <div class="value-footer">
+                <div class="value-title"><i class="fa-solid fa-check-double" style="margin-left: 8px;"></i> الوعد الاستثماري الأساسي</div>
+                <div class="value-desc">منتج يبني الثقة المستدامة مع المستخدمين والمنصات الشريكة: لا حلول التفافية ولا تجارب مكسورة.</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

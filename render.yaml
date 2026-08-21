@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: livescope-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: LIVE_PROVIDER
+        value: mock
+      - key: CACHE_TTL_SECONDS
+        value: "45"
+      - key: AUTH_MODE
+        value: disabled

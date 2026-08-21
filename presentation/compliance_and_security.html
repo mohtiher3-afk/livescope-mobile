@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: #0D0D12;
+        color: #F4F0F4;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .header-area {
+        padding-top: 40px;
+        padding-left: 60px;
+        padding-right: 60px;
+      }
+      .section-badge {
+        color: #FF2D55;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .page-title {
+        font-size: 40px;
+        font-weight: 900;
+        color: #FFFFFF;
+      }
+      .grid-container {
+        padding-top: 20px;
+        padding-left: 60px;
+        padding-right: 60px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+      .rule-card {
+        background: #17171F;
+        border: 1px solid #282834;
+        padding: 18px 22px;
+      }
+      .rule-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+      .rule-icon {
+        color: #FF2D55;
+        font-size: 18px;
+      }
+      .rule-title {
+        font-size: 17px;
+        font-weight: 800;
+        color: #FFFFFF;
+      }
+      .rule-desc {
+        font-size: 13px;
+        color: #A6A2B3;
+        line-height: 1.5;
+      }
+      .quote-strip {
+        padding-top: 14px;
+        padding-left: 60px;
+        padding-right: 60px;
+      }
+      .compliance-banner {
+        background: #1C1524;
+        border: 1px solid #43254B;
+        padding: 12px 20px;
+        font-size: 13px;
+        color: #D9C3E3;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .footer-strip {
+        padding-top: 18px;
+        padding-left: 60px;
+        padding-right: 60px;
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid #22222E;
+        font-size: 12px;
+        color: #6C6878;
+      }
+    </style>
+</head>
+<body>
+  <div class="slide-container">
+    <div class="header-area">
+      <div class="section-badge">الأمان والموثوقية القانونية</div>
+      <h2 class="page-title">الامتثال التام والضوابط الأمنية كركيزة أساسية</h2>
+    </div>
+
+    <div class="grid-container">
+      <div class="rule-card">
+        <div class="rule-header">
+          <i class="fa-solid fa-user-shield rule-icon"></i>
+          <span class="rule-title">حماية خصوصية المستخدمين</span>
+        </div>
+        <div class="rule-desc">
+          لا يطلب التطبيق ولا يخزن كلمات مرور، ملفات تعريف ارتباط (Cookies)، أو رموز جلسات، ولا يتم استخراج أي بيانات خاصة من المنصة.
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-header">
+          <i class="fa-solid fa-ban-smoking rule-icon"></i>
+          <span class="rule-title">منع آليات التحايل والالتفاف</span>
+        </div>
+        <div class="rule-desc">
+          حظر تام لتجاوز أنظمة الكابتشا (CAPTCHA) أو فك حماية المحتوى الرقمي (DRM) أو التحايل على حدود المعدل المفروضة من مزودي الخدمة.
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-header">
+          <i class="fa-solid fa-server rule-icon"></i>
+          <span class="rule-title">عزل المفاتيح والسياسات في الخادم</span>
+        </div>
+        <div class="rule-desc">
+          لا توجد أسرار أو مفاتيح للمزود داخل ملف APK؛ تدار كل الاتصالات والسياسات مركزياً مع دعم حماية Helmet وRate Limiting.
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-header">
+          <i class="fa-solid fa-lock rule-icon"></i>
+          <span class="rule-title">سلامة تدفق الوسائط والمشغل</span>
+        </div>
+        <div class="rule-desc">
+          الخادم يرفض أي روابط غير آمنة أو غير مشفرة (non-HTTPS)، ولا يعرض المشغل للعميل إلا إذا أكد المزود المعتمد وجود مصدر تشغيل صالح.
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-strip">
+      <div class="compliance-banner">
+        <i class="fa-solid fa-circle-info" style="color: #FF2D55;"></i>
+        <span>تؤكد وثائق TikTok الرسمية اقتصار واجهات العرض على تفويض صاحب الحساب؛ لذا بني التطبيق بعزل كامل للواجهات ليقبل أي موفر مرخص مستقبلاً.</span>
+      </div>
+    </div>
+
+    <div class="footer-strip">
+      <span>LiveScope Architecture & Executive Review</span>
+      <span>06 / 09</span>
+    </div>
+  </div>
+</body>
+</html>

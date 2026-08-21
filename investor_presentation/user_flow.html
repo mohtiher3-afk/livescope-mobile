@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #0F0E13;
+            color: #E9E0E4;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+        .content-box {
+            padding-top: 45px;
+            padding-left: 70px;
+            padding-right: 70px;
+        }
+        .category-tag {
+            font-size: 13px;
+            font-weight: 800;
+            color: #D2BCFF;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+        .slide-title {
+            font-size: 34px;
+            font-weight: 800;
+            color: #FFF8F8;
+            margin-bottom: 8px;
+        }
+        .slide-desc {
+            font-size: 16px;
+            color: #CDC3CD;
+            margin-bottom: 26px;
+        }
+        .flow-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+        .flow-card {
+            background: #17151D;
+            border: 1px solid #282430;
+            border-radius: 24px;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 270px;
+        }
+        .flow-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        .flow-step-pill {
+            background: #2E2538;
+            color: #D2BCFF;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 50px;
+        }
+        .flow-icon {
+            font-size: 20px;
+            color: #FFB1C0;
+        }
+        .flow-name {
+            font-size: 19px;
+            font-weight: 700;
+            color: #FFF8F8;
+            margin-bottom: 10px;
+        }
+        .flow-text {
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: #CDC3CD;
+        }
+        .flow-badge {
+            margin-top: 14px;
+            background: #1F1C26;
+            border: 1px solid #363040;
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-size: 12px;
+            color: #E9E0E4;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .retention-strip {
+            background: #2A1724;
+            border: 1px solid #4D2034;
+            border-radius: 20px;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .retention-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #FFD9E0;
+        }
+        .retention-text {
+            font-size: 14px;
+            color: #CDC3CD;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content-box">
+            <div class="category-tag">تجربة المستخدم ونموذج العادة</div>
+            <h2 class="slide-title">التجربة: ابحث، افهم النتيجة، احفظ، وعُد فورًا</h2>
+            <p class="slide-desc">تدفق سلس صُمم ليحوّل التحقق لمرة واحدة إلى عادة متابعة محلية سريعة وموثوقة.</p>
+
+            <div class="flow-grid">
+                <div class="flow-card">
+                    <div>
+                        <div class="flow-header">
+                            <span class="flow-step-pill">المرحلة الأولى</span>
+                            <i class="fa-solid fa-magnifying-glass flow-icon"></i>
+                        </div>
+                        <div class="flow-name">1. بحث وتحقق فوري</div>
+                        <div class="flow-text">إدخال اسم الحساب في مساحة Hero الواضحة والضغط على زر التحقق لمعرفة الحالة وعدد المشاهدين في واجهة غنية بالمعلومات.</div>
+                    </div>
+                    <div class="flow-badge"><i class="fa-solid fa-bolt" style="color: #FFB1C0;"></i> استجابة فورية وتخزين مؤقت ذكي</div>
+                </div>
+
+                <div class="flow-card">
+                    <div>
+                        <div class="flow-header">
+                            <span class="flow-step-pill">المرحلة الثانية</span>
+                            <i class="fa-solid fa-bookmark flow-icon" style="color: #76F7BA;"></i>
+                        </div>
+                        <div class="flow-name">2. حفظ وتخصيص محلي</div>
+                        <div class="flow-text">حفظ المبدع في المفضلة بضغطة زر وتفعيل خيار التنبيهات لاحقًا، مع تسجيل محلي في السجل دون الحاجة لإنشاء حساب أو كلمة مرور.</div>
+                    </div>
+                    <div class="flow-badge"><i class="fa-solid fa-database" style="color: #76F7BA;"></i> تخزين Room محلي آمن ومشفر</div>
+                </div>
+
+                <div class="flow-card">
+                    <div>
+                        <div class="flow-header">
+                            <span class="flow-step-pill">المرحلة الثالثة</span>
+                            <i class="fa-solid fa-play flow-icon" style="color: #D2BCFF;"></i>
+                        </div>
+                        <div class="flow-name">3. عودة سريعة ومشاهدة</div>
+                        <div class="flow-text">الوصول السريع للحسابات المفضلة وإعادة التحقق أو الدخول إلى مشغل Media3 المخصص عند توفر بث مصرح به دون تعقيدات.</div>
+                    </div>
+                    <div class="flow-badge"><i class="fa-solid fa-rotate-right" style="color: #D2BCFF;"></i> إعادة التحقق بنقرة واحدة</div>
+                </div>
+            </div>
+
+            <div class="retention-strip">
+                <div class="retention-title"><i class="fa-solid fa-chart-line" style="margin-left: 8px;"></i> محرك الاحتفاظ العضوي</div>
+                <div class="retention-text">تقليل خطوات الوصول من دقيقة ونصف عبر المنصات إلى 3 ثوانٍ في LiveScope يخلق ولاءً طبيعيًا واستخدامًا متكررًا.</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

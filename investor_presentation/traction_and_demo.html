@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #0F0E13;
+            color: #E9E0E4;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+        .content-box {
+            padding-top: 40px;
+            padding-left: 70px;
+            padding-right: 70px;
+        }
+        .category-tag {
+            font-size: 13px;
+            font-weight: 800;
+            color: #76F7BA;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+        .slide-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #FFF8F8;
+            margin-bottom: 6px;
+        }
+        .slide-desc {
+            font-size: 15px;
+            color: #CDC3CD;
+            margin-bottom: 20px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: #17151D;
+            border: 1px solid #282430;
+            border-radius: 20px;
+            padding: 18px 20px;
+        }
+        .stat-value {
+            font-size: 26px;
+            font-weight: 900;
+            color: #FFB1C0;
+            margin-bottom: 4px;
+        }
+        .stat-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #FFF8F8;
+            margin-bottom: 4px;
+        }
+        .stat-sub {
+            font-size: 12px;
+            color: #968D97;
+        }
+        .table-surface {
+            background: #17151D;
+            border: 1px solid #282430;
+            border-radius: 22px;
+            padding: 18px 22px;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .data-table th {
+            text-align: right;
+            padding: 10px 14px;
+            color: #D2BCFF;
+            border-bottom: 1px solid #2E2538;
+            font-weight: 700;
+        }
+        .data-table td {
+            padding: 11px 14px;
+            border-bottom: 1px solid #211E28;
+            color: #CDC3CD;
+        }
+        .check-pill {
+            background: #005236;
+            color: #92FFD0;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content-box">
+            <div class="category-tag">التقدم التقني الفعلي</div>
+            <h2 class="slide-title">المنتج ليس فكرة على ورق: نسخة تطويرية كاملة ومتحققة</h2>
+            <p class="slide-desc">تم بناء واختبار تطبيق Android وخدمة خلفية وعقود واجهات برمجية بنجاح داخل بيئة نظيفة ومستقلة.</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">114 MB</div>
+                    <div class="stat-label">حزمة APK تجريبية</div>
+                    <div class="stat-sub">مبنية وجاهزة للتثبيت المباشر</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="color: #76F7BA;">100%</div>
+                    <div class="stat-label">نجاح الاختبارات</div>
+                    <div class="stat-sub">Android Unit Tests + Backend API</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="color: #D2BCFF;">M3 1.4.0</div>
+                    <div class="stat-label">Material 3 Expressive</div>
+                    <div class="stat-sub">Compose BOM متوافق ومستقر</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="color: #92FFD0;">Mock + Provider</div>
+                    <div class="stat-label">طبقة موفر معزولة</div>
+                    <div class="stat-sub">جاهزة لربط موفر رسمي لاحقًا</div>
+                </div>
+            </div>
+
+            <div class="table-surface">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>المكون التقني</th>
+                            <th>التقنيات المستخدمة</th>
+                            <th>الميزات المنفذة</th>
+                            <th>حالة التحقق</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: 700; color: #FFF8F8;">تطبيق Android</td>
+                            <td>Kotlin, Jetpack Compose, Material 3, Hilt, Room, DataStore, Media3</td>
+                            <td>Home, Live Viewer, Favorites, History, Settings, RTL, Dark/Dynamic Theme</td>
+                            <td><span class="check-pill"><i class="fa-solid fa-check"></i> تم التجميع والاختبار</span></td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 700; color: #FFF8F8;">الخدمة الخلفية</td>
+                            <td>Node.js, TypeScript, Express, Helmet, Rate-Limit</td>
+                            <td>عقود API، التحقق من الإدخال، تخزين مؤقت Caching، MockLiveProvider</td>
+                            <td><span class="check-pill"><i class="fa-solid fa-check"></i> نجاح Build & Test</span></td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 700; color: #FFF8F8;">الامتثال والأمان</td>
+                            <td>Network Security Config, Zero-Auth, Safe Media Routing</td>
+                            <td>عدم طلب كلمات مرور أو جلسات، حصر المشغل في الروابط المصرح بها</td>
+                            <td><span class="check-pill"><i class="fa-solid fa-check"></i> مؤكد معمارياً</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

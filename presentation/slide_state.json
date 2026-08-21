@@ -1,0 +1,103 @@
+{
+  "project_info": {
+    "title": "LiveScope — ملخص تنفيذي وعرض تقدمي",
+    "created": 1787286239.938,
+    "last_updated": 1787286311.097,
+    "total_slides": 9
+  },
+  "slides": [
+    {
+      "id": "cover",
+      "state": "edited",
+      "pageNum": 1
+    },
+    {
+      "id": "executive_value",
+      "state": "edited",
+      "pageNum": 2
+    },
+    {
+      "id": "implementation_status",
+      "state": "edited",
+      "pageNum": 3
+    },
+    {
+      "id": "user_experience",
+      "state": "edited",
+      "pageNum": 4
+    },
+    {
+      "id": "system_architecture",
+      "state": "edited",
+      "pageNum": 5
+    },
+    {
+      "id": "compliance_and_security",
+      "state": "edited",
+      "pageNum": 6
+    },
+    {
+      "id": "quality_and_validation",
+      "state": "edited",
+      "pageNum": 7
+    },
+    {
+      "id": "production_readiness",
+      "state": "edited",
+      "pageNum": 8
+    },
+    {
+      "id": "closing",
+      "state": "edited",
+      "pageNum": 9
+    }
+  ],
+  "outline": [
+    {
+      "id": "cover",
+      "title": "LiveScope — ملخص تنفيذي وعرض تقدمي",
+      "summary": "شريحة الغلاف لمشروع LiveScope كمنصة أندرويد وخدمة خلفية لمتابعة البث العام عبر مزود معتمد."
+    },
+    {
+      "id": "executive_value",
+      "title": "القيمة التنفيذية وحل المشكلة",
+      "summary": "توضيح المشكلة التي يحلها التطبيق وفصل العميل عن موفر البيانات وبناء الثقة.",
+      "image_plan": "/home/ubuntu/upload/search_images/FegznNuMKpR2.jpg - Live streaming app dark UI mockup matches user experience and interface description"
+    },
+    {
+      "id": "implementation_status",
+      "title": "ما تم تنفيذه في المشروع",
+      "summary": "جدول بحالة تطبيق Android، الواجهات، التخزين المحلي، الخدمة الخلفية، والاختبارات."
+    },
+    {
+      "id": "user_experience",
+      "title": "تجربة مستخدم مصممة للشفافية والتحكم",
+      "summary": "ميزات البحث الذكي، حالات LIVE الصريحة، المفضلة، السجل، ودعم العربية والمظهر الداكن."
+    },
+    {
+      "id": "system_architecture",
+      "title": "معمارية مرنة وعزل أمني",
+      "summary": "تدفق البيانات بين Compose وViewModel وRepository وBackend وLiveProvider والمزود التجريبي."
+    },
+    {
+      "id": "compliance_and_security",
+      "title": "الامتثال والضوابط الأمنية",
+      "summary": "عدم جمع بيانات TikTok أو اختراع واجهات، وضوابط الحماية على الخادم والوسائط."
+    },
+    {
+      "id": "quality_and_validation",
+      "title": "نتائج الجودة والتحقق الفعلي",
+      "summary": "نجاح اختبارات Android والخدمة الخلفية وبناء حزمة APK التجريبية."
+    },
+    {
+      "id": "production_readiness",
+      "title": "خارطة ما قبل الإطلاق الإنتاجي",
+      "summary": "المتطلبات المتبقية لربط مزود رسمي وبنية التنبيهات ونشر الخدمة."
+    },
+    {
+      "id": "closing",
+      "title": "الخلاصة والقرار التالي",
+      "summary": "ملخص الجاهزية الحالية والقرارات والخطوات التنفيذية القادمة."
+    }
+  ]
+}

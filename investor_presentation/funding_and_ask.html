@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #0F0E13;
+            color: #E9E0E4;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+        .content-box {
+            padding-top: 45px;
+            padding-left: 70px;
+            padding-right: 70px;
+        }
+        .category-tag {
+            font-size: 13px;
+            font-weight: 800;
+            color: #FFB1C0;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+        .slide-title {
+            font-size: 34px;
+            font-weight: 800;
+            color: #FFF8F8;
+            margin-bottom: 8px;
+        }
+        .slide-desc {
+            font-size: 16px;
+            color: #CDC3CD;
+            margin-bottom: 26px;
+        }
+        .ask-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+        .ask-card {
+            background: #17151D;
+            border: 1px solid #282430;
+            border-radius: 24px;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 275px;
+        }
+        .ask-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+        .priority-badge {
+            background: #411219;
+            color: #FFB1C0;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 50px;
+        }
+        .ask-icon {
+            font-size: 20px;
+            color: #E9E0E4;
+        }
+        .ask-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #FFF8F8;
+            margin-bottom: 10px;
+        }
+        .ask-points {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .ask-points li {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #CDC3CD;
+            position: relative;
+            padding-right: 14px;
+        }
+        .ask-points li::before {
+            content: "•";
+            position: absolute;
+            right: 0;
+            color: #76F7BA;
+            font-weight: bold;
+        }
+        .ask-deliverable {
+            margin-top: 14px;
+            background: #1F1C26;
+            border: 1px solid #363040;
+            border-radius: 12px;
+            padding: 8px 12px;
+            font-size: 11.5px;
+            color: #92FFD0;
+            font-weight: 600;
+        }
+        .cta-surface {
+            background: linear-gradient(135deg, #24141E 0%, #1A1624 100%);
+            border: 1px solid #442232;
+            border-radius: 20px;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .cta-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #FFD9E0;
+        }
+        .cta-desc {
+            font-size: 13.5px;
+            color: #CDC3CD;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content-box">
+            <div class="category-tag">التمويل المطلوب والأولويات</div>
+            <h2 class="slide-title">تخصيص رأس المال: نقل النموذج من العرض إلى الإنتاج</h2>
+            <p class="slide-desc">نوجه التمويل المطلوب بدقة نحو خفض المخاطر القانونية والتشغيلية وبناء الجاهزية لإطلاق رسمي متين.</p>
+
+            <div class="ask-grid">
+                <div class="ask-card">
+                    <div>
+                        <div class="ask-header">
+                            <span class="priority-badge">الأولوية 1: 45%</span>
+                            <i class="fa-solid fa-handshake-angle ask-icon" style="color: #FFB1C0;"></i>
+                        </div>
+                        <div class="ask-title">تأمين الموفر والترخيص</div>
+                        <ul class="ask-points">
+                            <li>التعاقد مع مزود بيانات وتوافر بث مباشر معتمد ورسمي.</li>
+                            <li>تغطية تكاليف الوصول لواجهات برمجة التطبيقات وSLA.</li>
+                            <li>المراجعة القانونية لحقوق عرض مسارات البث الخارجي.</li>
+                        </ul>
+                    </div>
+                    <div class="ask-deliverable"><i class="fa-solid fa-lock"></i> المخرج: ربط AuthorizedLiveProvider بالإنتاج</div>
+                </div>
+
+                <div class="ask-card">
+                    <div>
+                        <div class="ask-header">
+                            <span class="priority-badge" style="background: #113628; color: #76F7BA;">الأولوية 2: 35%</span>
+                            <i class="fa-solid fa-users-gear ask-icon" style="color: #76F7BA;"></i>
+                        </div>
+                        <div class="ask-title">الاختبار المغلق والمنتج</div>
+                        <ul class="ask-points">
+                            <li>إطلاق تجريبي لـ 1,000 مستخدم لقياس معدلات العودة اليومية.</li>
+                            <li>تحسين إمكانية الوصول والتنقل وتجربة المشغل على الأجهزة المختلفة.</li>
+                            <li>تجهيز حزم النشر على متجر Google Play وفق المتطلبات.</li>
+                        </ul>
+                    </div>
+                    <div class="ask-deliverable"><i class="fa-solid fa-chart-pie"></i> المخرج: قياس D1/D7 Retention الفعلي</div>
+                </div>
+
+                <div class="ask-card">
+                    <div>
+                        <div class="ask-header">
+                            <span class="priority-badge" style="background: #2E2538; color: #D2BCFF;">الأولوية 3: 20%</span>
+                            <i class="fa-solid fa-server ask-icon" style="color: #D2BCFF;"></i>
+                        </div>
+                        <div class="ask-title">البنية السحابية والتنبيهات</div>
+                        <ul class="ask-points">
+                            <li>بنية تحتية سحابية مرنة مع Redis Caching وقواعد أمان متقدمة.</li>
+                            <li>خدمة تنبيهات خلفية مدفوعة بأذونات المستخدم الصريحة.</li>
+                            <li>أدوات المراقبة والتتبع لحالات التوقف وجودة الاستجابة.</li>
+                        </ul>
+                    </div>
+                    <div class="ask-deliverable"><i class="fa-solid fa-bell"></i> المخرج: إطلاق نظام الإشعارات المتوافق</div>
+                </div>
+            </div>
+
+            <div class="cta-surface">
+                <div class="cta-title"><i class="fa-solid fa-comments" style="margin-left: 8px;"></i> مناقشة الشروط الاستثمارية</div>
+                <div class="cta-desc">تحديد حجم الجولة وشروط الاستثمار يتم بالتوافق المباشر مع الشركاء المؤسسين لمطابقة معالم الإطلاق بدقة.</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

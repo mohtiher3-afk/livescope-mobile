@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: #0D0D12;
+        color: #F4F0F4;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .header-area {
+        padding-top: 48px;
+        padding-left: 60px;
+        padding-right: 60px;
+      }
+      .section-badge {
+        color: #FF2D55;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .page-title {
+        font-size: 44px;
+        font-weight: 900;
+        color: #FFFFFF;
+      }
+      .main-content {
+        padding-top: 24px;
+        padding-left: 60px;
+        padding-right: 60px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 32px;
+        align-items: center;
+      }
+      .summary-box {
+        background: #17171F;
+        border: 1px solid #282834;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .summary-headline {
+        font-size: 22px;
+        font-weight: 900;
+        color: #FFFFFF;
+        line-height: 1.35;
+      }
+      .summary-text {
+        font-size: 14px;
+        color: #CAC5D0;
+        line-height: 1.6;
+      }
+      .deliverables-card {
+        background: #17171F;
+        border: 1px solid #282834;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .deliverable-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 14px;
+        color: #F4F0F4;
+        border-bottom: 1px solid #252533;
+        padding-top: 8px;
+      }
+      .deliverable-icon {
+        color: #4ADE80;
+        font-size: 16px;
+      }
+      .footer-strip {
+        padding-top: 20px;
+        padding-left: 60px;
+        padding-right: 60px;
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid #22222E;
+        font-size: 12px;
+        color: #6C6878;
+      }
+    </style>
+</head>
+<body>
+  <div class="slide-container">
+    <div class="header-area">
+      <div class="section-badge">الخلاصة والجاهزية</div>
+      <h2 class="page-title">مشروع متكامل ومختبر وجاهز للتجربة والتوسع</h2>
+    </div>
+
+    <div class="main-content">
+      <div class="summary-box">
+        <div class="summary-headline">
+          تطبيق أندرويد حقيقي وخدمة خلفية بهندسة نظيفة، مبنيان على الثقة والامتثال الصارم.
+        </div>
+        <p class="summary-text">
+          تم إنجاز النظام بالكامل بدءًا من واجهات Compose والمشغل المنضبط والتخزين المحلي عبر Room، وصولاً إلى خادم TypeScript الآمن والمزود التجريبي الشامل، مع بناء حزمة APK تجريبية بنجاح بنسبة اختبارات 100%.
+        </p>
+      </div>
+
+      <div class="deliverables-card">
+        <div style="font-size: 16px; font-weight: 800; color: #FFFFFF; margin-bottom: 4px;">
+          المخرجات المتاحة للتسليم الفوري:
+        </div>
+        <div class="deliverable-item">
+          <i class="fa-solid fa-file-zipper deliverable-icon"></i>
+          <span>حزمة المصدر الكاملة <code>LiveScope-source.zip</code></span>
+        </div>
+        <div class="deliverable-item">
+          <i class="fa-brands fa-android deliverable-icon"></i>
+          <span>ملف التثبيت التجريبي <code>LiveScope-debug.apk</code></span>
+        </div>
+        <div class="deliverable-item">
+          <i class="fa-solid fa-book deliverable-icon"></i>
+          <span>دليل التشغيل والربط <code>README.md</code> و <code>ARCHITECTURE.md</code></span>
+        </div>
+        <div class="deliverable-item">
+          <i class="fa-solid fa-presentation-screen deliverable-icon"></i>
+          <span>العرض التقديمي التنفيذي التفاعلي المكتمل</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-strip">
+      <span>LiveScope Architecture & Executive Review</span>
+      <span>09 / 09</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Android / Gradle
+.android/
+.gradle/
+**/build/
+android/local.properties
+android/app/google-services.json
+*.iml
+.idea/
+
+# Node.js
+backend/node_modules/
+backend/dist/
+backend/.env
+npm-debug.log*
+
+# Local files and archives
+*.log
+*.apk
+*.aab
+*.zip
+.DS_Store

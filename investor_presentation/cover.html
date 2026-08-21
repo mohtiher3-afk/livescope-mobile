@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #0F0E13;
+            color: #E9E0E4;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            position: relative;
+        }
+        .inner-wrapper {
+            padding-top: 60px;
+            padding-left: 80px;
+            padding-right: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 600px;
+        }
+        .hero-surface {
+            background: linear-gradient(145deg, #1C1823 0%, #2A1724 100%);
+            border: 1px solid #3E2436;
+            border-radius: 36px;
+            padding: 50px 60px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            position: relative;
+        }
+        .badge-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .pill-badge {
+            background: #8B0029;
+            color: #FFD9E0;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #FF2D55;
+            border-radius: 50%;
+        }
+        .sub-pill {
+            background: #2E2538;
+            color: #D2BCFF;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .main-title {
+            font-size: 60px;
+            line-height: 1.15;
+            font-weight: 900;
+            color: #FFF8F8;
+            margin-bottom: 18px;
+            letter-spacing: -0.5px;
+        }
+        .subtitle {
+            font-size: 23px;
+            line-height: 1.5;
+            color: #CDC3CD;
+            max-width: 900px;
+            font-weight: 400;
+        }
+        .footer-grid {
+            margin-top: 36px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .meta-card {
+            background: #17151D;
+            border: 1px solid #282430;
+            border-radius: 20px;
+            padding: 20px 24px;
+        }
+        .meta-label {
+            font-size: 12px;
+            color: #968D97;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        .meta-val {
+            font-size: 16px;
+            color: #E9E0E4;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="inner-wrapper">
+            <div class="hero-surface">
+                <div class="badge-row">
+                    <span class="pill-badge"><span class="dot"></span> LIVESYS / M3 EXPRESSIVE</span>
+                    <span class="sub-pill">INVESTOR PRESENTATION</span>
+                </div>
+                <h1 class="main-title">LiveScope</h1>
+                <p class="subtitle">اكتشاف موثوق للبث المباشر العام — من اسم المبدع إلى قرار التحقق ومسار المشاهدة المصرح به دون إيهام أو تجاوز.</p>
+            </div>
+            <div class="footer-grid">
+                <div class="meta-card">
+                    <div class="meta-label">حالة المنتج</div>
+                    <div class="meta-val">نسخة تطويرية متحققة + APK تجريبي</div>
+                </div>
+                <div class="meta-card">
+                    <div class="meta-label">لغة التصميم</div>
+                    <div class="meta-val">Material 3 Expressive (Compose 1.4)</div>
+                </div>
+                <div class="meta-card">
+                    <div class="meta-label">المعمارية</div>
+                    <div class="meta-val">عزل كامل لبيانات الاعتماد ومزود البث</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

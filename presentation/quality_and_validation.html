@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: #0D0D12;
+        color: #F4F0F4;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .header-area {
+        padding-top: 40px;
+        padding-left: 60px;
+        padding-right: 60px;
+      }
+      .section-badge {
+        color: #FF2D55;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .page-title {
+        font-size: 40px;
+        font-weight: 900;
+        color: #FFFFFF;
+      }
+      .content-area {
+        padding-top: 20px;
+        padding-left: 60px;
+        padding-right: 60px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      .result-card {
+        background: #17171F;
+        border: 1px solid #282834;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .card-title {
+        font-size: 18px;
+        font-weight: 800;
+        color: #FFFFFF;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .accent-icon {
+        color: #FF2D55;
+      }
+      .check-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .check-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 13px;
+        color: #CAC5D0;
+        line-height: 1.4;
+      }
+      .success-badge {
+        color: #4ADE80;
+        font-size: 14px;
+        margin-top: 2px;
+      }
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding-top: 6px;
+      }
+      .metric-cell {
+        background: #20202C;
+        border: 1px solid #2D2D3E;
+        padding: 10px 12px;
+      }
+      .metric-value {
+        font-size: 20px;
+        font-weight: 900;
+        color: #4ADE80;
+      }
+      .metric-desc {
+        font-size: 12px;
+        color: #8E8A99;
+        margin-top: 2px;
+      }
+      .footer-strip {
+        padding-top: 20px;
+        padding-left: 60px;
+        padding-right: 60px;
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid #22222E;
+        font-size: 12px;
+        color: #6C6878;
+      }
+    </style>
+</head>
+<body>
+  <div class="slide-container">
+    <div class="header-area">
+      <div class="section-badge">ضمان الجودة والاختبارات</div>
+      <h2 class="page-title">نتائج التحقق الفعلي في بيئة البناء</h2>
+    </div>
+
+    <div class="content-area">
+      <div class="result-card">
+        <div class="card-title">
+          <i class="fa-brands fa-android accent-icon"></i>
+          <span>تطبيق Android (Kotlin & Compose)</span>
+        </div>
+        <div class="check-list">
+          <div class="check-item">
+            <i class="fa-solid fa-circle-check success-badge"></i>
+            <span>اختبارات وحدة للتحقق من أسماء المستخدمين وحالات الـ ViewModel بنجاح.</span>
+          </div>
+          <div class="check-item">
+            <i class="fa-solid fa-circle-check success-badge"></i>
+            <span>نجاح أمر <code>testDebugUnitTest</code> دون أي إخفاق.</span>
+          </div>
+          <div class="check-item">
+            <i class="fa-solid fa-circle-check success-badge"></i>
+            <span>تجميع كامل لحزمة <code>app-debug.apk</code> عبر <code>assembleDebug</code>.</span>
+          </div>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-cell">
+            <div class="metric-value">0 Errors</div>
+            <div class="metric-desc">تجميع Kotlin و Compose</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">APK Built</div>
+            <div class="metric-desc">حزمة جاهزة للتثبيت</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="card-title">
+          <i class="fa-brands fa-node-js accent-icon"></i>
+          <span>الخدمة الخلفية (TypeScript & Vitest)</span>
+        </div>
+        <div class="check-list">
+          <div class="check-item">
+            <i class="fa-solid fa-circle-check success-badge"></i>
+            <span>نجاح بناء TypeScript الخالي من الأخطاء عبر <code>npm run build</code>.</span>
+          </div>
+          <div class="check-item">
+            <i class="fa-solid fa-circle-check success-badge"></i>
+            <span>اجتياز 5 اختبارات آلية لحالات Health و Live و Mock HLS و Not Found و 400.</span>
+          </div>
+          <div class="check-item">
+            <i class="fa-solid fa-circle-check success-badge"></i>
+            <span>تحقق حي من استجابة المنفذ 8080 وسرعة الاستجابة التخزينية.</span>
+          </div>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-cell">
+            <div class="metric-value">5 / 5</div>
+            <div class="metric-desc">اختبارات API ناجحة</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">100% Passed</div>
+            <div class="metric-desc">Vitest Suite</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-strip">
+      <span>LiveScope Architecture & Executive Review</span>
+      <span>07 / 09</span>
+    </div>
+  </div>
+</body>
+</html>

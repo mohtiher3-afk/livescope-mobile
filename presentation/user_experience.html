@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      .slide-container {
+        width: 1280px;
+        min-height: 720px;
+        background: #0D0D12;
+        color: #F4F0F4;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .header-area {
+        padding-top: 40px;
+        padding-left: 60px;
+        padding-right: 60px;
+      }
+      .section-badge {
+        color: #FF2D55;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .page-title {
+        font-size: 40px;
+        font-weight: 900;
+        color: #FFFFFF;
+      }
+      .grid-container {
+        padding-top: 24px;
+        padding-left: 60px;
+        padding-right: 60px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .feature-card {
+        background: #17171F;
+        border: 1px solid #282834;
+        padding: 20px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .feature-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .feature-icon {
+        color: #FF2D55;
+        font-size: 20px;
+      }
+      .feature-title {
+        font-size: 19px;
+        font-weight: 800;
+        color: #FFFFFF;
+      }
+      .feature-text {
+        font-size: 14px;
+        color: #A6A2B3;
+        line-height: 1.55;
+      }
+      .feature-tag {
+        align-self: flex-start;
+        margin-top: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        color: #9F86FF;
+        background: #1E1A33;
+        padding: 3px 8px;
+        letter-spacing: 0.5px;
+      }
+      .footer-strip {
+        padding-top: 20px;
+        padding-left: 60px;
+        padding-right: 60px;
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid #22222E;
+        font-size: 12px;
+        color: #6C6878;
+      }
+    </style>
+</head>
+<body>
+  <div class="slide-container">
+    <div class="header-area">
+      <div class="section-badge">تجربة الاستخدام</div>
+      <h2 class="page-title">واجهة مصممة للشفافية والتحكم السلس</h2>
+    </div>
+
+    <div class="grid-container">
+      <div class="feature-card">
+        <div class="feature-header">
+          <i class="fa-solid fa-magnifying-glass feature-icon"></i>
+          <span class="feature-title">بحث ذكي وتطبيع فوري</span>
+        </div>
+        <p class="feature-text">
+          تنقية الاسم والتأكد من مطابقة معايير الحسابات العامة مع إزالة الزوائد ووضع تحميل ورسائل خطأ واضحة دون تجربة مبهمة.
+        </p>
+        <div class="feature-tag">INPUT VALIDATION & NORMALIZATION</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-header">
+          <i class="fa-solid fa-signal-stream feature-icon"></i>
+          <span class="feature-title">عرض الحالة الصادقة</span>
+        </div>
+        <p class="feature-text">
+          التمييز بين الحساب المباشر، غير المباشر، أو المباشر بدون مصدر تشغيل مصرح به، مع عرض وقت آخر تحقق لتجنب الإيهام.
+        </p>
+        <div class="feature-tag">VERIFIED PLAYBACK ONLY</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-header">
+          <i class="fa-solid fa-bookmark feature-icon"></i>
+          <span class="feature-title">المفضلة والسجل المحلي</span>
+        </div>
+        <p class="feature-text">
+          تخزين الحسابات المفضلة وسجل البحث محليًا عبر Room للوصول السريع مع إمكانية تحديث الحالة أو مسح السجل بنقرة واحدة.
+        </p>
+        <div class="feature-tag">ROOM PERSISTENCE & PRIVACY</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-header">
+          <i class="fa-solid fa-globe feature-icon"></i>
+          <span class="feature-title">دعم العربية ووضع توفير البيانات</span>
+        </div>
+        <p class="feature-text">
+          مظهر داكن حديث مستوحى من تطبيقات البث، دعم اتجاه RTL الكامل للغة العربية، وخيار مخصص لتقليل استهلاك البيانات.
+        </p>
+        <div class="feature-tag">MATERIAL 3 & RTL READINESS</div>
+      </div>
+    </div>
+
+    <div class="footer-strip">
+      <span>LiveScope Architecture & Executive Review</span>
+      <span>04 / 09</span>
+    </div>
+  </div>
+</body>
+</html>

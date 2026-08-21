@@ -3,12 +3,12 @@ services:
     name: livescope-api
     runtime: node
     rootDir: backend
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_VERSION
-        value: "22"
+        value: "22.x"
       - key: LIVE_PROVIDER
         value: mock
       - key: CACHE_TTL_SECONDS

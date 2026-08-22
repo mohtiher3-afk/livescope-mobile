@@ -10,7 +10,7 @@ services:
       - key: NODE_VERSION
         value: "22.x"
       - key: LIVE_PROVIDER
-        value: mock
+        value: tiktools
       - key: CACHE_TTL_SECONDS
         value: "45"
       - key: TIKTOOLS_API_KEY

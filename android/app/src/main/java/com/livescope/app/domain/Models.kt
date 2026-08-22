@@ -19,7 +19,9 @@ data class LiveStatus(
     val startedAt: Instant? = null,
     val sourceUrl: String? = null,
     val lastCheckedAt: Instant,
-    val playback: Playback
+    val playback: Playback,
+    val source: String? = null,
+    val sourceDisclosure: String? = null
 )
 
 enum class ConnectionState { IDLE, LOADING, SUCCESS, ERROR }

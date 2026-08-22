@@ -30,7 +30,8 @@ data class HomeUiState(
     val connectionState: ConnectionState = ConnectionState.IDLE,
     val result: LiveStatus? = null,
     val errorMessage: String? = null,
-    val favoriteSaved: Boolean = false
+    val favoriteSaved: Boolean = false,
+    val requestedLiveUsername: String? = null
 )
 
 @HiltViewModel
@@ -41,7 +42,32 @@ class HomeViewModel @Inject constructor(
     val uiState = _uiState.asStateFlow()
 
     fun updateQuery(query: String) {
-        _uiState.update { it.copy(query = query, validationMessage = null, errorMessage = null, favoriteSaved = false) }
+        _uiState.update {
+            it.copy(
+                query = query,
+                validationMessage = null,
+                errorMessage = null,
+                favoriteSaved = false,
+                requestedLiveUsername = null
+            )
+        }
+    }
+
+    fun openTikTokLive() {
+        when (val validation = normalizeUsername(_uiState.value.query)) {
+            is UsernameValidation.Invalid -> _uiState.update { it.copy(validationMessage = validation.message) }
+            is UsernameValidation.Valid -> _uiState.update {
+                it.copy(
+                    query = validation.normalized,
+                    validationMessage = null,
+                    requestedLiveUsername = validation.normalized
+                )
+            }
+        }
+    }
+
+    fun consumeTikTokLiveRequest() {
+        _uiState.update { it.copy(requestedLiveUsername = null) }
     }
 
     fun checkLive() {

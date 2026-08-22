@@ -51,5 +51,7 @@ data class LiveStatusDto(
     val startedAt: String? = null,
     val sourceUrl: String? = null,
     val lastCheckedAt: String,
+    val source: String? = null,
+    val sourceDisclosure: String? = null,
     val playback: PlaybackDto
 )

@@ -12,6 +12,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -25,6 +27,7 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     private var pendingIncludeMicrophone = false
+    private var pendingLiveUsername by mutableStateOf<String?>(null)
 
     private val projectionLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val data = result.data
@@ -44,6 +47,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        pendingLiveUsername = intent?.getStringExtra(EXTRA_LIVE_USERNAME)
         enableEdgeToEdge()
         setContent {
             val settingsViewModel: SettingsViewModel = hiltViewModel()
@@ -60,9 +64,19 @@ class MainActivity : ComponentActivity() {
                 isRtl = isRtl,
                 useDynamicColor = preferences.dynamicColorEnabled
             ) {
-                LiveScopeApp(onRequestScreenCapture = ::requestScreenRecording)
+                LiveScopeApp(
+                    onRequestScreenCapture = ::requestScreenRecording,
+                    initialLiveUsername = pendingLiveUsername,
+                    onInitialLiveHandled = { pendingLiveUsername = null }
+                )
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        pendingLiveUsername = intent.getStringExtra(EXTRA_LIVE_USERNAME)
     }
 
     private fun requestScreenRecording(includeMicrophone: Boolean) {
@@ -77,5 +91,9 @@ class MainActivity : ComponentActivity() {
     private fun launchProjectionRequest() {
         val manager = getSystemService(MediaProjectionManager::class.java)
         projectionLauncher.launch(manager.createScreenCaptureIntent())
+    }
+
+    companion object {
+        const val EXTRA_LIVE_USERNAME = "com.livescope.app.extra.LIVE_USERNAME"
     }
 }

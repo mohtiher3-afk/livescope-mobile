@@ -9,6 +9,7 @@ import com.livescope.app.data.local.SearchHistoryEntity
 import com.livescope.app.data.remote.LiveScopeApi
 import com.livescope.app.data.remote.LiveStatusDto
 import com.livescope.app.domain.LiveStatus
+import com.livescope.app.notifications.LiveAlertTopicManager
 import com.livescope.app.domain.Playback
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -40,7 +41,8 @@ class DefaultLiveRepository @Inject constructor(
     private val api: LiveScopeApi,
     private val favorites: FavoriteAccountDao,
     private val history: SearchHistoryDao,
-    private val notifications: NotificationPreferenceDao
+    private val notifications: NotificationPreferenceDao,
+    private val liveAlertTopics: LiveAlertTopicManager
 ) : LiveRepository {
     override suspend fun checkLive(username: String): Result<LiveStatus> = try {
         val status = api.live(username.removePrefix("@")).toDomain()
@@ -92,13 +94,18 @@ class DefaultLiveRepository @Inject constructor(
             )
         )
         notifications.upsert(NotificationPreferenceEntity(status.username, notificationsEnabled, System.currentTimeMillis()))
+        liveAlertTopics.setSubscribed(status.username, notificationsEnabled)
     }
 
-    override suspend fun removeFavorite(username: String) = favorites.delete(username)
+    override suspend fun removeFavorite(username: String) {
+        favorites.delete(username)
+        liveAlertTopics.setSubscribed(username, false)
+    }
 
     override suspend fun toggleNotifications(username: String, enabled: Boolean) {
         notifications.upsert(NotificationPreferenceEntity(username, enabled, System.currentTimeMillis()))
         favorites.get(username)?.let { favorites.upsert(it.copy(notificationsEnabled = enabled)) }
+        liveAlertTopics.setSubscribed(username, enabled)
     }
 
     override suspend fun clearHistory() = history.clear()
@@ -117,5 +124,7 @@ private fun LiveStatusDto.toDomain(): LiveStatus = LiveStatus(
     startedAt = startedAt?.let { runCatching { Instant.parse(it) }.getOrNull() },
     sourceUrl = sourceUrl,
     lastCheckedAt = runCatching { Instant.parse(lastCheckedAt) }.getOrElse { Instant.now() },
+    source = source,
+    sourceDisclosure = sourceDisclosure,
     playback = Playback(playback.available, playback.url, playback.reason)
 )

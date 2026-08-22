@@ -6,6 +6,10 @@ beforeEach(() => {
   process.env.LIVE_PROVIDER = "mock";
   process.env.AUTH_MODE = "development";
   process.env.CACHE_TTL_SECONDS = "10";
+  delete process.env.LIVE_WEBHOOK_ENABLED;
+  delete process.env.LIVE_WEBHOOK_SECRET;
+  delete process.env.FCM_ENABLED;
+  delete process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
 });
 
 describe("LiveScope API", () => {
@@ -14,6 +18,20 @@ describe("LiveScope API", () => {
     expect(response.status).toBe(200);
     expect(response.body).toMatchObject({ status: "ok", provider: "mock" });
     expect(response.body).not.toHaveProperty("secrets");
+  });
+
+  it("fails closed for a provider event until webhook delivery is explicitly enabled", async () => {
+    const response = await request(createApp())
+      .post("/api/provider/live-event")
+      .set("Content-Type", "application/json")
+      .send({
+        eventId: "event-1",
+        eventType: "live.started",
+        username: "creator",
+        occurredAt: "2026-08-22T12:34:56Z"
+      });
+    expect(response.status).toBe(503);
+    expect(response.body.error.code).toBe("LIVE_WEBHOOK_DISABLED");
   });
 
   it("returns a clear live-without-playback result", async () => {

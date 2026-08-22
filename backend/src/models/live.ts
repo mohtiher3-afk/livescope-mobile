@@ -18,7 +18,10 @@ export type LiveStatus = Account & {
   viewerCount?: number;
   category?: string;
   startedAt?: string;
+  lastCheckedAt: string;
+  source?: ProviderName;
+  sourceDisclosure?: string;
   playback: Playback;
 };
 
-export type ProviderName = "mock" | "authorized";
+export type ProviderName = "mock" | "authorized" | "tiktools";

@@ -25,6 +25,7 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.WarningAmber
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -37,6 +38,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -65,6 +67,7 @@ fun RecorderScreen(
     var botToken by rememberSaveable { mutableStateOf("") }
     var chatId by rememberSaveable { mutableStateOf("") }
     var showSetup by rememberSaveable { mutableStateOf(!state.telegramConfigured) }
+    var showRecordingDisclosure by rememberSaveable { mutableStateOf(false) }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -86,7 +89,7 @@ fun RecorderScreen(
                 isRecording = state.isRecording,
                 includeMicrophone = includeMicrophone,
                 onMicrophoneChange = { includeMicrophone = it },
-                onStart = { onRequestScreenCapture(includeMicrophone) },
+                onStart = { showRecordingDisclosure = true },
                 onStop = { context.startService(ScreenRecordingService.stopIntent(context)) }
             )
         }
@@ -125,6 +128,18 @@ fun RecorderScreen(
             }
         }
         item { Spacer(Modifier.height(20.dp)) }
+    }
+
+    if (showRecordingDisclosure) {
+        RecordingDisclosureDialog(
+            includeMicrophone = includeMicrophone,
+            telegramConfigured = state.telegramConfigured,
+            onDismiss = { showRecordingDisclosure = false },
+            onContinue = {
+                showRecordingDisclosure = false
+                onRequestScreenCapture(includeMicrophone)
+            }
+        )
     }
 }
 
@@ -195,10 +210,44 @@ private fun RecorderHero(
             ) {
                 Icon(if (isRecording) Icons.Default.StopCircle else Icons.AutoMirrored.Filled.ScreenShare, null)
                 Spacer(Modifier.size(10.dp))
-                Text(if (isRecording) "STOP & QUEUE BACKUP" else "REQUEST SCREEN RECORDING", style = MaterialTheme.typography.labelLarge)
+                Text(if (isRecording) "STOP & QUEUE BACKUP" else "REVIEW & REQUEST RECORDING", style = MaterialTheme.typography.labelLarge)
             }
         }
     }
+}
+
+@Composable
+private fun RecordingDisclosureDialog(
+    includeMicrophone: Boolean,
+    telegramConfigured: Boolean,
+    onDismiss: () -> Unit,
+    onContinue: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = { Icon(Icons.Default.WarningAmber, contentDescription = null) },
+        title = { Text("Before you record") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("LiveScope will ask Android to let you choose the screen or app to capture. Recording starts only after you approve Android's system prompt.")
+                Text(
+                    if (includeMicrophone) "Microphone audio is selected. Android will request microphone permission if it is not already granted."
+                    else "Microphone audio is not selected for this recording."
+                )
+                Text(
+                    if (telegramConfigured) "The recording is saved on this device first and may then be uploaded to the Telegram destination you configured."
+                    else "The recording is saved on this device. It is not uploaded unless you later configure Telegram backup."
+                )
+                Text("Record only content you have permission to capture and share.", fontWeight = FontWeight.Bold)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("CANCEL") }
+        },
+        confirmButton = {
+            Button(onClick = onContinue) { Text("CONTINUE TO ANDROID APPROVAL") }
+        }
+    )
 }
 
 @Composable
@@ -213,7 +262,7 @@ private fun PrivacyNotice() {
             Icon(Icons.Default.Lock, null, modifier = Modifier.size(24.dp))
             Spacer(Modifier.size(12.dp))
             Text(
-                "The app does not start hidden recordings. You must approve every session, and the recording is saved locally first.",
+                "The app does not start hidden recordings. You approve every session, and every recording is saved locally before any optional Telegram upload.",
                 style = MaterialTheme.typography.bodyMedium
             )
         }

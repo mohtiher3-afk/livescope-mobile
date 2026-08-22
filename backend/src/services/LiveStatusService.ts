@@ -35,6 +35,10 @@ export class LiveStatusService {
     if (status.playback.url && !status.playback.url.startsWith("https://")) {
       status.playback = { available: false, reason: "Playback source rejected by security policy." };
     }
+    status.source = this.provider.name;
+    if (this.provider.name === "tiktools") {
+      status.sourceDisclosure = "TikTools is an independent third-party LIVE data provider. This is not an official TikTok integration and availability depends on the provider plan and connection quota.";
+    }
     this.liveCache.set(username, status);
     return status;
   }

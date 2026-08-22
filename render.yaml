@@ -13,5 +13,11 @@ services:
         value: mock
       - key: CACHE_TTL_SECONDS
         value: "45"
+      - key: TIKTOOLS_API_KEY
+        sync: false
+      - key: TIKTOOLS_API_BASE_URL
+        value: https://api.tik.tools
+      - key: TIKTOOLS_STATUS_TIMEOUT_MS
+        value: "12000"
       - key: AUTH_MODE
         value: disabled

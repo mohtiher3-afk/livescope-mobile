@@ -130,7 +130,11 @@ private sealed class Destination(val route: String, val label: String, val icon:
 }
 
 @Composable
-fun LiveScopeApp(onRequestScreenCapture: (Boolean) -> Unit) {
+fun LiveScopeApp(
+    onRequestScreenCapture: (Boolean) -> Unit,
+    initialLiveUsername: String? = null,
+    onInitialLiveHandled: () -> Unit = {}
+) {
     val navController = rememberNavController()
     val homeViewModel: HomeViewModel = hiltViewModel()
     val homeState by homeViewModel.uiState.collectAsStateWithLifecycle()
@@ -141,6 +145,24 @@ fun LiveScopeApp(onRequestScreenCapture: (Boolean) -> Unit) {
 
     LaunchedEffect(homeState.errorMessage) {
         homeState.errorMessage?.let { snackbarHostState.showSnackbar(it) }
+    }
+
+    LaunchedEffect(initialLiveUsername) {
+        initialLiveUsername?.let { username ->
+            navController.navigate("tiktok-live/${Uri.encode(username.removePrefix("@"))}") {
+                launchSingleTop = true
+            }
+            onInitialLiveHandled()
+        }
+    }
+
+    LaunchedEffect(homeState.requestedLiveUsername) {
+        homeState.requestedLiveUsername?.let { username ->
+            navController.navigate("tiktok-live/${Uri.encode(username.removePrefix("@"))}") {
+                launchSingleTop = true
+            }
+            homeViewModel.consumeTikTokLiveRequest()
+        }
     }
 
     Scaffold(
@@ -184,8 +206,12 @@ fun LiveScopeApp(onRequestScreenCapture: (Boolean) -> Unit) {
                     state = homeState,
                     onQueryChange = homeViewModel::updateQuery,
                     onCheck = homeViewModel::checkLive,
+                    onOpenTikTokLive = homeViewModel::openTikTokLive,
                     onSaveFavorite = homeViewModel::saveFavorite,
-                    onOpenViewer = { navController.navigate("viewer/${it.removePrefix("@")}") }
+                    onOpenViewer = { navController.navigate("viewer/${it.removePrefix("@")}") },
+                    onOpenLiveResult = { username ->
+                        navController.navigate("tiktok-live/${Uri.encode(username.removePrefix("@"))}")
+                    }
                 )
             }
             composable(Destination.Favorites.route) { FavoritesScreen() }
@@ -204,6 +230,12 @@ fun LiveScopeApp(onRequestScreenCapture: (Boolean) -> Unit) {
                     onBack = { navController.popBackStack() }
                 )
             }
+            composable("tiktok-live/{username}") { backStack ->
+                TikTokLiveWebViewScreen(
+                    username = backStack.arguments?.getString("username").orEmpty(),
+                    onBack = { navController.popBackStack() }
+                )
+            }
         }
     }
 }
@@ -213,8 +245,10 @@ private fun HomeScreen(
     state: HomeUiState,
     onQueryChange: (String) -> Unit,
     onCheck: () -> Unit,
+    onOpenTikTokLive: () -> Unit,
     onSaveFavorite: () -> Unit,
-    onOpenViewer: (String) -> Unit
+    onOpenViewer: (String) -> Unit,
+    onOpenLiveResult: (String) -> Unit
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -227,6 +261,7 @@ private fun HomeScreen(
                 validationMessage = state.validationMessage,
                 isLoading = state.connectionState == ConnectionState.LOADING,
                 onQueryChange = onQueryChange,
+                onOpenTikTokLive = onOpenTikTokLive,
                 onCheck = onCheck
             )
         }
@@ -241,7 +276,8 @@ private fun HomeScreen(
                         status = result,
                         favoriteSaved = state.favoriteSaved,
                         onSaveFavorite = onSaveFavorite,
-                        onOpenViewer = { onOpenViewer(result.username) }
+                        onOpenViewer = { onOpenViewer(result.username) },
+                        onOpenTikTokLive = { onOpenLiveResult(result.username) }
                     )
                 }
             }
@@ -259,6 +295,7 @@ private fun HomeHero(
     validationMessage: String?,
     isLoading: Boolean,
     onQueryChange: (String) -> Unit,
+    onOpenTikTokLive: () -> Unit,
     onCheck: () -> Unit
 ) {
     Surface(
@@ -290,7 +327,7 @@ private fun HomeHero(
                 Column(Modifier.weight(1f)) {
                     Text("LiveScope", style = MaterialTheme.typography.displaySmall)
                     Text(
-                        "Discover public LIVE status with clarity.",
+                        "Open a TikTok LIVE page by account name.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.76f)
                     )
@@ -299,7 +336,7 @@ private fun HomeHero(
             }
 
             Text(
-                "Find a public creator",
+                "Open a TikTok LIVE",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -312,7 +349,7 @@ private fun HomeHero(
                 singleLine = true,
                 shape = MaterialTheme.shapes.large,
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                label = { Text("Enter TikTok username") },
+                label = { Text("TikTok account name") },
                 placeholder = { Text("@username") },
                 isError = validationMessage != null,
                 supportingText = { validationMessage?.let { Text(it) } },
@@ -324,7 +361,7 @@ private fun HomeHero(
                 )
             )
             Button(
-                onClick = onCheck,
+                onClick = onOpenTikTokLive,
                 modifier = Modifier.fillMaxWidth().height(56.dp),
                 enabled = !isLoading,
                 shape = MaterialTheme.shapes.large,
@@ -333,6 +370,16 @@ private fun HomeHero(
                     contentColor = MaterialTheme.colorScheme.onPrimary
                 )
             ) {
+                Icon(Icons.Default.PlayArrow, contentDescription = null)
+                Spacer(Modifier.width(10.dp))
+                Text("OPEN TIKTOK LIVE", style = MaterialTheme.typography.labelLarge)
+            }
+            OutlinedButton(
+                onClick = onCheck,
+                modifier = Modifier.fillMaxWidth().height(50.dp),
+                enabled = !isLoading,
+                shape = MaterialTheme.shapes.large
+            ) {
                 if (isLoading) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(22.dp),
@@ -340,11 +387,11 @@ private fun HomeHero(
                         strokeWidth = 2.5.dp
                     )
                     Spacer(Modifier.width(10.dp))
-                    Text("CHECKING LIVE STATUS", style = MaterialTheme.typography.labelLarge)
+                    Text("CHECKING DEVELOPMENT STATUS", style = MaterialTheme.typography.labelLarge)
                 } else {
                     Icon(Icons.Default.Search, contentDescription = null)
                     Spacer(Modifier.width(10.dp))
-                    Text("CHECK LIVE", style = MaterialTheme.typography.labelLarge)
+                    Text("CHECK DEVELOPMENT STATUS", style = MaterialTheme.typography.labelLarge)
                 }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -356,7 +403,7 @@ private fun HomeHero(
                 )
                 Spacer(Modifier.width(7.dp))
                 Text(
-                    "Only authorized public sources are used. No sign-in requested.",
+                    "The LIVE page opens inside LiveScope. TikTok may request sign-in.",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
                 )
@@ -395,7 +442,7 @@ private fun ExpressivePrinciplesSurface() {
             Column(Modifier.weight(1f)) {
                 Text("Designed for honest discovery", style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "LiveScope shows the verification time and never implies playback until an authorized source confirms it.",
+                    "Open a creator's TikTok LIVE page directly by account name; development status checks are labelled separately.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.78f)
                 )
@@ -410,7 +457,8 @@ private fun LiveStatusCard(
     status: LiveStatus,
     favoriteSaved: Boolean,
     onSaveFavorite: () -> Unit,
-    onOpenViewer: () -> Unit
+    onOpenViewer: () -> Unit,
+    onOpenTikTokLive: () -> Unit
 ) {
     val containerColor = if (status.isLive) {
         MaterialTheme.colorScheme.surfaceVariant
@@ -444,6 +492,8 @@ private fun LiveStatusCard(
                 if (status.isLive) LiveBadge() else OfflineBadge()
             }
 
+            status.sourceDisclosure?.let { SourceDisclosure(it) }
+
             if (status.isLive) {
                 Text(status.title ?: "LIVE now", style = MaterialTheme.typography.headlineMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -451,18 +501,25 @@ private fun LiveStatusCard(
                     status.category?.let { LiveMetric(it, Icons.Default.StarBorder) }
                     LiveMetric("Checked ${formatTime(status.lastCheckedAt)}", Icons.Default.Refresh)
                 }
+                Button(
+                    onClick = onOpenTikTokLive,
+                    modifier = Modifier.fillMaxWidth().height(54.dp),
+                    shape = MaterialTheme.shapes.large
+                ) {
+                    Icon(Icons.Default.PlayArrow, contentDescription = null)
+                    Spacer(Modifier.width(10.dp))
+                    Text("WATCH TIKTOK LIVE", style = MaterialTheme.typography.labelLarge)
+                }
                 if (status.playback.available) {
-                    Button(
+                    OutlinedButton(
                         onClick = onOpenViewer,
-                        modifier = Modifier.fillMaxWidth().height(54.dp),
+                        modifier = Modifier.fillMaxWidth().height(50.dp),
                         shape = MaterialTheme.shapes.large
                     ) {
                         Icon(Icons.Default.PlayArrow, contentDescription = null)
                         Spacer(Modifier.width(10.dp))
-                        Text("WATCH LIVE", style = MaterialTheme.typography.labelLarge)
+                        Text("WATCH VERIFIED STREAM", style = MaterialTheme.typography.labelLarge)
                     }
-                } else {
-                    PlaybackUnavailable(status.playback.reason, status.sourceUrl)
                 }
             } else {
                 Text("${status.username} is currently offline", style = MaterialTheme.typography.headlineMedium)
@@ -484,6 +541,24 @@ private fun LiveStatusCard(
                 Spacer(Modifier.width(8.dp))
                 Text(if (favoriteSaved) "SAVED TO FAVORITES" else "SAVE TO FAVORITES", style = MaterialTheme.typography.labelLarge)
             }
+        }
+    }
+}
+
+@Composable
+private fun SourceDisclosure(message: String) {
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+    ) {
+        Row(
+            modifier = Modifier.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Icon(Icons.Default.PrivacyTip, contentDescription = null, modifier = Modifier.size(18.dp))
+            Text(message, style = MaterialTheme.typography.bodySmall)
         }
     }
 }

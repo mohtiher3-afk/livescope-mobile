@@ -70,7 +70,7 @@ export class TikToolsLiveProvider implements LiveProvider {
         signal: controller.signal
       });
       if (!response.ok) {
-        throw new ProviderUnavailableError("TikTools status request was not accepted.");
+        throw new ProviderUnavailableError(`TikTools status request was not accepted (HTTP ${response.status}).`);
       }
       const payload = await response.json() as TikToolsRoomIdResponse;
       const data = payload.data;

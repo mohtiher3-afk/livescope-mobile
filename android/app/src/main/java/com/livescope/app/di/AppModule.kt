@@ -8,6 +8,7 @@ import com.livescope.app.BuildConfig
 import com.livescope.app.data.DefaultLiveRepository
 import com.livescope.app.data.LiveRepository
 import com.livescope.app.data.local.LiveScopeDatabase
+import com.livescope.app.data.local.LiveScopeDatabaseMigrations
 import com.livescope.app.data.remote.LiveScopeApi
 import dagger.Binds
 import dagger.Module
@@ -36,7 +37,10 @@ abstract class RepositoryModule {
 object AppModule {
     @Provides @Singleton
     fun provideDatabase(@ApplicationContext context: Context): LiveScopeDatabase =
-        Room.databaseBuilder(context, LiveScopeDatabase::class.java, "livescope.db").fallbackToDestructiveMigration().build()
+        Room.databaseBuilder(context, LiveScopeDatabase::class.java, "livescope.db")
+            .addMigrations(LiveScopeDatabaseMigrations.MIGRATION_2_3)
+            .fallbackToDestructiveMigration()
+            .build()
 
     @Provides fun provideFavoriteDao(database: LiveScopeDatabase) = database.favoriteAccountDao()
     @Provides fun provideHistoryDao(database: LiveScopeDatabase) = database.searchHistoryDao()

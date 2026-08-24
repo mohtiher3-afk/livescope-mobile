@@ -39,6 +39,7 @@ data class RecordingEntity(
     val sizeBytes: Long,
     val includeMicrophone: Boolean,
     val uploadState: String,
+    val telegramChatId: String? = null,
     val telegramMessageId: Long? = null,
     val errorMessage: String? = null
 )

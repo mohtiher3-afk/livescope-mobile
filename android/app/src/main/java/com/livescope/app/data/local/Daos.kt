@@ -56,6 +56,9 @@ interface RecordingDao {
     @Query("UPDATE screen_recordings SET uploadState = :state, telegramMessageId = :messageId, errorMessage = :errorMessage WHERE id = :id")
     suspend fun updateUploadState(id: String, state: String, messageId: Long? = null, errorMessage: String? = null)
 
+    @Query("UPDATE screen_recordings SET telegramChatId = :chatId WHERE id = :id")
+    suspend fun updateTelegramChatId(id: String, chatId: String)
+
     @Query("DELETE FROM screen_recordings WHERE id = :id")
     suspend fun delete(id: String)
 }

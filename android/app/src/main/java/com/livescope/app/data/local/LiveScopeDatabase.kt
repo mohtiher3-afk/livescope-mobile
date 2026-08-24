@@ -10,7 +10,7 @@ import androidx.room.RoomDatabase
         NotificationPreferenceEntity::class,
         RecordingEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = true
 )
 abstract class LiveScopeDatabase : RoomDatabase() {

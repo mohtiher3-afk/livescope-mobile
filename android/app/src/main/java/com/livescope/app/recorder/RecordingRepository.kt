@@ -52,7 +52,8 @@ class RecordingRepository @Inject constructor(
         includeMicrophone: Boolean
     ) {
         val id = UUID.randomUUID().toString()
-        val initialState = if (telegramConfigStore.isConfigured()) UploadState.QUEUED else UploadState.LOCAL
+        val config = telegramConfigStore.getConfig()
+        val initialState = if (config != null) UploadState.QUEUED else UploadState.LOCAL
         val error = if (initialState == UploadState.LOCAL) "Configure Telegram backup to upload automatically." else null
         recordingDao.upsert(
             RecordingEntity(
@@ -64,6 +65,7 @@ class RecordingRepository @Inject constructor(
                 sizeBytes = sizeBytes,
                 includeMicrophone = includeMicrophone,
                 uploadState = initialState,
+                telegramChatId = config?.chatId,
                 errorMessage = error
             )
         )
@@ -87,14 +89,19 @@ class RecordingRepository @Inject constructor(
     suspend fun uploadFromWorker(recordingId: String): UploadWorkerResult {
         val recording = recordingDao.get(recordingId)
             ?: return UploadWorkerResult.PermanentFailure
-        val config = telegramConfigStore.getConfig()
-        if (config == null) {
+        val currentConfig = telegramConfigStore.getConfig()
+        if (currentConfig == null) {
             recordingDao.updateUploadState(recordingId, UploadState.FAILED, errorMessage = "Telegram backup is not configured.")
             return UploadWorkerResult.PermanentFailure
         }
+        val destinationChatId = resolveTelegramDestination(recording.telegramChatId, currentConfig.chatId)
+        if (recording.telegramChatId != destinationChatId) {
+            recordingDao.updateTelegramChatId(recordingId, destinationChatId)
+        }
+        val uploadConfig = currentConfig.copy(chatId = destinationChatId)
 
         recordingDao.updateUploadState(recordingId, UploadState.UPLOADING, errorMessage = null)
-        return when (val result = telegramUploader.upload(config, recording.fileUri, recording.displayName, recording.createdAtEpochMs)) {
+        return when (val result = telegramUploader.upload(uploadConfig, recording.fileUri, recording.displayName, recording.createdAtEpochMs)) {
             is TelegramUploadResult.Success -> {
                 recordingDao.updateUploadState(recordingId, UploadState.UPLOADED, result.messageId, null)
                 UploadWorkerResult.Success
@@ -117,6 +124,9 @@ class RecordingRepository @Inject constructor(
         const val UPLOAD_WORK_PREFIX = "telegram-upload-"
     }
 }
+
+internal fun resolveTelegramDestination(pinnedChatId: String?, currentChatId: String): String =
+    pinnedChatId?.trim()?.takeIf { it.isNotEmpty() } ?: currentChatId.trim()
 
 sealed interface UploadWorkerResult {
     data object Success : UploadWorkerResult

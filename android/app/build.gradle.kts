@@ -13,7 +13,10 @@ val localProperties = Properties().apply {
     val file = rootProject.file("local.properties")
     if (file.exists()) file.inputStream().use(::load)
 }
-val apiBaseUrl = localProperties.getProperty("LIVESCOPE_API_BASE_URL", "http://10.0.2.2:8080/")
+val apiBaseUrl = localProperties.getProperty(
+    "LIVESCOPE_API_BASE_URL",
+    "https://livescope-mobile.onrender.com/"
+).trimEnd('/') + "/"
 val signingProperties = Properties().apply {
     val file = rootProject.file("keystore.properties")
     if (file.exists()) file.inputStream().use(::load)
@@ -29,7 +32,7 @@ android {
         applicationId = "com.livescope.app"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1
+        versionCode = 2
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
@@ -59,6 +62,12 @@ android {
             versionNameSuffix = "-debug"
         }
         release {
+            check(apiBaseUrl.startsWith("https://")) {
+                "Release builds require an HTTPS LIVESCOPE_API_BASE_URL."
+            }
+            check(!apiBaseUrl.contains("10.0.2.2") && !apiBaseUrl.contains("localhost")) {
+                "Release builds cannot target an emulator or localhost backend."
+            }
             if (releaseSigningReady) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             proguardFiles(

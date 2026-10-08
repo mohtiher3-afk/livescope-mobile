@@ -28,55 +28,55 @@ import androidx.compose.foundation.shape.RoundedCornerShape
  * Material 3 components, so it can adopt additional Expressive APIs as they stabilize.
  */
 private val LiveScopeDarkColors = darkColorScheme(
-    primary = Color(0xFFFFB1C0),
-    onPrimary = Color(0xFF630019),
-    primaryContainer = Color(0xFF8B0029),
-    onPrimaryContainer = Color(0xFFFFD9E0),
-    secondary = Color(0xFFD2BCFF),
-    onSecondary = Color(0xFF382267),
-    secondaryContainer = Color(0xFF503A7F),
-    onSecondaryContainer = Color(0xFFEBDDFF),
-    tertiary = Color(0xFF76F7BA),
-    onTertiary = Color(0xFF003823),
-    tertiaryContainer = Color(0xFF005236),
-    onTertiaryContainer = Color(0xFF92FFD0),
+    primary = Color(0xFF78E8FF),
+    onPrimary = Color(0xFF003640),
+    primaryContainer = Color(0xFF075563),
+    onPrimaryContainer = Color(0xFFB5F3FF),
+    secondary = Color(0xFFD4BBFF),
+    onSecondary = Color(0xFF392064),
+    secondaryContainer = Color(0xFF503A7A),
+    onSecondaryContainer = Color(0xFFEEDFFF),
+    tertiary = Color(0xFFB8F36B),
+    onTertiary = Color(0xFF203700),
+    tertiaryContainer = Color(0xFF3A5700),
+    onTertiaryContainer = Color(0xFFD3FF91),
     error = Color(0xFFFFB4AB),
     onError = Color(0xFF690005),
     errorContainer = Color(0xFF93000A),
     onErrorContainer = Color(0xFFFFDAD6),
-    background = Color(0xFF0F0E13),
-    onBackground = Color(0xFFE9E0E4),
-    surface = Color(0xFF15131A),
-    onSurface = Color(0xFFE9E0E4),
-    surfaceVariant = Color(0xFF29252F),
-    onSurfaceVariant = Color(0xFFCDC3CD),
-    outline = Color(0xFF968D97)
+    background = Color(0xFF080D14),
+    onBackground = Color(0xFFE4F1F5),
+    surface = Color(0xFF0D151E),
+    onSurface = Color(0xFFE4F1F5),
+    surfaceVariant = Color(0xFF1B2A35),
+    onSurfaceVariant = Color(0xFFB8CBD2),
+    outline = Color(0xFF8299A3)
 )
 
 private val LiveScopeLightColors = lightColorScheme(
-    primary = Color(0xFFB81E45),
+    primary = Color(0xFF006879),
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFFFD9E0),
-    onPrimaryContainer = Color(0xFF3E0010),
-    secondary = Color(0xFF66508E),
+    primaryContainer = Color(0xFFB5F3FF),
+    onPrimaryContainer = Color(0xFF001F27),
+    secondary = Color(0xFF68508F),
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFEBDDFF),
-    onSecondaryContainer = Color(0xFF21113E),
-    tertiary = Color(0xFF006B47),
+    secondaryContainer = Color(0xFFEEDFFF),
+    onSecondaryContainer = Color(0xFF24113F),
+    tertiary = Color(0xFF537500),
     onTertiary = Color.White,
-    tertiaryContainer = Color(0xFF8CFFD0),
-    onTertiaryContainer = Color(0xFF002112),
+    tertiaryContainer = Color(0xFFD3FF91),
+    onTertiaryContainer = Color(0xFF172100),
     error = Color(0xFFBA1A1A),
     onError = Color.White,
     errorContainer = Color(0xFFFFDAD6),
     onErrorContainer = Color(0xFF410002),
-    background = Color(0xFFFFF8F8),
-    onBackground = Color(0xFF211A1D),
-    surface = Color(0xFFFFF8F8),
-    onSurface = Color(0xFF211A1D),
-    surfaceVariant = Color(0xFFF4DDE2),
-    onSurfaceVariant = Color(0xFF524349),
-    outline = Color(0xFF847378)
+    background = Color(0xFFF5FAFC),
+    onBackground = Color(0xFF101D22),
+    surface = Color(0xFFF5FAFC),
+    onSurface = Color(0xFF101D22),
+    surfaceVariant = Color(0xFFDCECF1),
+    onSurfaceVariant = Color(0xFF3F4D52),
+    outline = Color(0xFF6F7E83)
 )
 
 private val LiveScopeTypography = Typography(
@@ -85,14 +85,14 @@ private val LiveScopeTypography = Typography(
         fontWeight = FontWeight.ExtraBold,
         fontSize = 38.sp,
         lineHeight = 44.sp,
-        letterSpacing = (-0.4).sp
+        letterSpacing = (-0.6).sp
     ),
     headlineLarge = TextStyle(
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.ExtraBold,
         fontSize = 32.sp,
         lineHeight = 39.sp,
-        letterSpacing = (-0.2).sp
+        letterSpacing = (-0.4).sp
     ),
     headlineMedium = TextStyle(
         fontFamily = FontFamily.SansSerif,
@@ -141,11 +141,11 @@ private val LiveScopeTypography = Typography(
 )
 
 private val LiveScopeShapes = Shapes(
-    extraSmall = RoundedCornerShape(10.dp),
-    small = RoundedCornerShape(16.dp),
-    medium = RoundedCornerShape(22.dp),
-    large = RoundedCornerShape(30.dp),
-    extraLarge = RoundedCornerShape(40.dp)
+    extraSmall = RoundedCornerShape(12.dp),
+    small = RoundedCornerShape(18.dp),
+    medium = RoundedCornerShape(24.dp),
+    large = RoundedCornerShape(32.dp),
+    extraLarge = RoundedCornerShape(42.dp)
 )
 
 @Composable

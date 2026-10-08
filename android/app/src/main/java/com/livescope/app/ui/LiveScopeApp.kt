@@ -1054,7 +1054,7 @@ private fun LiveViewerScreen(status: LiveStatus?, onBack: () -> Unit) {
 }
 
 @Composable
-@OptIn(UnstableApi::class)
+@androidx.annotation.OptIn(markerClass = [UnstableApi::class])
 private fun AuthorizedVideoPlayer(url: String) {
     val context = LocalContext.current
     val player = remember(url) {

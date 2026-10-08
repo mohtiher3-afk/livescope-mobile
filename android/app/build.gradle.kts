@@ -44,6 +44,12 @@ android {
         buildConfig = true
     }
 
+    // These bundled AndroidX/Compose detectors currently crash with Kotlin 2.0 UAST.
+    // Keep all other lint checks enabled until the detector compatibility is fixed upstream.
+    lint {
+        disable += listOf("NullSafeMutableLiveData", "RememberInComposition")
+    }
+
     signingConfigs {
         create("release") {
             if (releaseSigningReady) {

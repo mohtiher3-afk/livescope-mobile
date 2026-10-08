@@ -103,6 +103,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.MediaItem
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 import androidx.navigation.compose.NavHost
@@ -1053,6 +1054,7 @@ private fun LiveViewerScreen(status: LiveStatus?, onBack: () -> Unit) {
 }
 
 @Composable
+@OptIn(UnstableApi::class)
 private fun AuthorizedVideoPlayer(url: String) {
     val context = LocalContext.current
     val player = remember(url) {

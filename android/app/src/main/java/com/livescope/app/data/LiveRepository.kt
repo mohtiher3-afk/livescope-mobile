@@ -10,9 +10,12 @@ import com.livescope.app.data.remote.LiveScopeApi
 import com.livescope.app.data.remote.LiveStatusDto
 import com.livescope.app.domain.LiveStatus
 import com.livescope.app.notifications.LiveAlertTopicManager
+import com.livescope.app.util.LiveStatusCache
 import com.livescope.app.domain.Playback
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.retryWhen
 import retrofit2.HttpException
 import java.io.IOException
 import java.time.Instant
@@ -34,6 +37,7 @@ interface LiveRepository {
     suspend fun removeFavorite(username: String)
     suspend fun toggleNotifications(username: String, enabled: Boolean)
     suspend fun clearHistory()
+    fun observeLiveStatus(username: String): Flow<LiveStatus>
 }
 
 @Singleton
@@ -42,8 +46,15 @@ class DefaultLiveRepository @Inject constructor(
     private val favorites: FavoriteAccountDao,
     private val history: SearchHistoryDao,
     private val notifications: NotificationPreferenceDao,
-    private val liveAlertTopics: LiveAlertTopicManager
+    private val liveAlertTopics: LiveAlertTopicManager,
+    private val liveStatusCache: LiveStatusCache
 ) : LiveRepository {
+
+    companion object {
+        private const val STATUS_CACHE_TTL_SECONDS = 60
+        private const val HISTORY_CACHE_TTL_SECONDS = 30
+    }
+
     override suspend fun checkLive(username: String): Result<LiveStatus> = try {
         val status = api.live(username.removePrefix("@")).toDomain()
         history.insert(
@@ -54,6 +65,7 @@ class DefaultLiveRepository @Inject constructor(
                 lastCheckedAtEpochMs = status.lastCheckedAt.toEpochMilli()
             )
         )
+        liveStatusCache.put(status.username, status, STATUS_CACHE_TTL_SECONDS.toLong())
         favorites.get(status.username)?.let { current ->
             favorites.upsert(
                 current.copy(
@@ -75,8 +87,6 @@ class DefaultLiveRepository @Inject constructor(
         )
     } catch (_: IOException) {
         Result.failure(LiveScopeException(LiveScopeFailure.Network))
-    } catch (error: Exception) {
-        Result.failure(error)
     }
 
     override fun observeFavorites(): Flow<List<FavoriteAccountEntity>> = favorites.observeAll()
@@ -109,9 +119,57 @@ class DefaultLiveRepository @Inject constructor(
     }
 
     override suspend fun clearHistory() = history.clear()
+
+    override fun observeLiveStatus(username: String): Flow<LiveStatus> {
+        val pending = MutableStateFlow<LiveStatus?>(null)
+        var fetchPending = false
+
+        fun freshFetch(): Flow<LiveStatus> = flow {
+            checkLive(username).fold(
+                onSuccess = { status ->
+                    pending.value = status
+                    emit(status)
+                },
+                onFailure = { error ->
+                    // إرجاع القيمة المخزنة عند الفشل بدلًا من رمي الخطأ
+                    liveStatusCache.get(username)?.let { emit(it.data) }
+                }
+            )
+        }.retryWhen { _, attempt ->
+            // إعادة المحاولة حتى attempt=2 (3 محاولات) فقط لتجنب التحميل الزائد
+            attempt < 3 && liveStatusCache.isStale(username, HISTORY_CACHE_TTL_SECONDS.toLong())
+        }
+
+        return flow {
+            pending.value?.let { emit(it) }
+
+            val cached = liveStatusCache.get(username)
+            if (cached != null && System.currentTimeMillis() - cached.timestamp <= STATUS_CACHE_TTL_SECONDS * 1_000L) {
+                emit(cached.data)
+            }
+
+            if (!fetchPending) {
+                fetchPending = true
+                freshFetch().collect { value ->
+                    pending.value = value
+                    emit(value)
+                }
+            }
+        }
+    }
 }
 
-class LiveScopeException(val failure: LiveScopeFailure) : Exception()
+class LiveScopeException(val failure: LiveScopeFailure) : Exception() {
+    fun toFriendlyMessage(): String = when (failure) {
+        is LiveScopeFailure.Network -> "تعذّر الاتصال بالخادم. تأكد من اتصالك بالإنترنت."
+        is LiveScopeFailure.NotFound -> "لم يتم العثور على الحساب."
+        is LiveScopeFailure.RateLimited -> "تم تجاوز الحد المسموح. حاول مرة أخرى لاحقًا."
+        is LiveScopeFailure.Server -> failure.message.ifEmpty { "حدث خطأ على الخادم." }
+    }
+
+    override val message: String
+        get() = failure.toFriendlyMessage()
+}
 
 private fun LiveStatusDto.toDomain(): LiveStatus = LiveStatus(
     username = username,

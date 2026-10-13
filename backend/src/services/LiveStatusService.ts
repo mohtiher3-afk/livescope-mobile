@@ -20,7 +20,19 @@ export class LiveStatusService {
 
   async getLiveStatus(input: string): Promise<LiveStatus> {
     const username = normalizeUsername(input);
-    return this.liveCache.get(username) ?? await this.fetchLiveStatus(username);
+    const cached = this.liveCache.get(username);
+    if (cached !== undefined) {
+      return cached;
+    }
+    return this.fetchLiveStatus(username);
+  }
+
+  /** عدد الإدخالات غير المنتهية في كل من مخزني الحساب والحالة. */
+  stats(): { accounts: number; live: number } {
+    return {
+      accounts: this.accountCache.size(),
+      live: this.liveCache.size(),
+    };
   }
 
   private async fetchAccount(username: string): Promise<Account> {

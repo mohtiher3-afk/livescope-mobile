@@ -14,7 +14,9 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -22,7 +24,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.automirrored.filled.ScreenShare
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.WarningAmber
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -32,12 +38,14 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -75,6 +83,7 @@ private fun openInTikTokOrBrowser(context: Context, url: String) {
 fun TikTokLiveWebViewScreen(
     username: String,
     onBack: () -> Unit,
+    onRequestScreenCapture: (includeMicrophone: Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -82,6 +91,8 @@ fun TikTokLiveWebViewScreen(
     var webView by remember { mutableStateOf<WebView?>(null) }
     var isLoading by remember { mutableStateOf(true) }
     var progress by remember { mutableStateOf(0) }
+    var includeMicrophone by rememberSaveable { mutableStateOf(false) }
+    var recordingDisclosure by rememberSaveable { mutableStateOf(false) }
 
     BackHandler {
         val currentWebView = webView
@@ -136,6 +147,12 @@ fun TikTokLiveWebViewScreen(
                             contentDescription = "Open in TikTok"
                         )
                     }
+                    IconButton(onClick = { recordingDisclosure = true }) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.ScreenShare,
+                            contentDescription = "Record this LIVE"
+                        )
+                    }
                     IconButton(onClick = {
                         webView?.reload()
                         isLoading = true
@@ -156,7 +173,7 @@ fun TikTokLiveWebViewScreen(
                 .background(Color.Black)
         ) {
             AndroidView(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().background(Color.White),
                 factory = {
                     WebView(context).apply {
                         layoutParams = ViewGroup.LayoutParams(
@@ -172,10 +189,13 @@ fun TikTokLiveWebViewScreen(
                             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                             safeBrowsingEnabled = true
                             setSupportZoom(false)
+                            layoutAlgorithm = android.webkit.WebSettings.LayoutAlgorithm.TEXT_AUTOSIZING
+                            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+                                forceDark = android.webkit.WebSettings.FORCE_DARK_ON
+                            }
                         }
                         webViewClient = object : WebViewClient() {
                             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-                                // Keep HTTPS navigation in this screen; suppress non-web app/deep links.
                                 return request.url.scheme != "https"
                             }
 
@@ -207,7 +227,6 @@ fun TikTokLiveWebViewScreen(
                             }
 
                             override fun onPermissionRequest(request: android.webkit.PermissionRequest) {
-                                // The LIVE viewer does not require camera or microphone access from web content.
                                 request.deny()
                             }
                         }
@@ -237,4 +256,44 @@ fun TikTokLiveWebViewScreen(
             }
         }
     }
+
+    if (recordingDisclosure) {
+        RecordingDisclosureDialog(
+            includeMicrophone = includeMicrophone,
+            onDismiss = { recordingDisclosure = false },
+            onContinue = {
+                recordingDisclosure = false
+                onRequestScreenCapture(includeMicrophone)
+            }
+        )
+    }
+}
+
+@Composable
+private fun RecordingDisclosureDialog(
+    includeMicrophone: Boolean,
+    onDismiss: () -> Unit,
+    onContinue: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = { Icon(Icons.Default.WarningAmber, contentDescription = null) },
+        title = { Text("Record this LIVE") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("LiveScope will capture the TikTok LIVE screen you are watching. Recording starts only after you approve Android's system prompt.")
+                Text(
+                    if (includeMicrophone) "Microphone audio is included in this recording."
+                    else "Video only — microphone audio is not selected."
+                )
+                Text("The recording is saved on this device in Movies/LiveScope and appears in the app's Playback tab.")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("CANCEL") }
+        },
+        confirmButton = {
+            Button(onClick = onContinue) { Text("CONTINUE TO ANDROID APPROVAL") }
+        }
+    )
 }

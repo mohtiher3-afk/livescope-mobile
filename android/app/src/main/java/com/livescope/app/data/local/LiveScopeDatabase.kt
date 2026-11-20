@@ -8,9 +8,10 @@ import androidx.room.RoomDatabase
         FavoriteAccountEntity::class,
         SearchHistoryEntity::class,
         NotificationPreferenceEntity::class,
-        RecordingEntity::class
+        RecordingEntity::class,
+        CachedLiveStatusEntity::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = true
 )
 abstract class LiveScopeDatabase : RoomDatabase() {
@@ -18,4 +19,5 @@ abstract class LiveScopeDatabase : RoomDatabase() {
     abstract fun searchHistoryDao(): SearchHistoryDao
     abstract fun notificationPreferenceDao(): NotificationPreferenceDao
     abstract fun recordingDao(): RecordingDao
+    abstract fun cachedLiveStatusDao(): CachedLiveStatusDao
 }

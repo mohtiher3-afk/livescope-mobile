@@ -50,4 +50,8 @@ private class FakeLiveRepository : LiveRepository {
     override suspend fun removeFavorite(username: String) = Unit
     override suspend fun toggleNotifications(username: String, enabled: Boolean) = Unit
     override suspend fun clearHistory() = Unit
+    override suspend fun getCachedLiveStatus(username: String): LiveStatus? = null
+    override suspend fun cacheLiveStatus(status: LiveStatus) = Unit
+    override suspend fun clearCachedLiveStatus(username: String) = Unit
+    override suspend fun clearAllCachedLiveStatus() = Unit
 }

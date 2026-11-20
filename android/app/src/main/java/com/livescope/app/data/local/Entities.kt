@@ -43,3 +43,25 @@ data class RecordingEntity(
     val telegramMessageId: Long? = null,
     val errorMessage: String? = null
 )
+
+/**
+ * Persists the last verified LIVE status for a checked account so it survives process death and
+ * is available on devices without a network connection. This is the offline backbone for
+ * "watch LIVE without signing in": a previously verified account shows its last known state
+ * instead of an error when the provider is unreachable.
+ */
+@Entity(tableName = "cached_live_status")
+data class CachedLiveStatusEntity(
+    @PrimaryKey val username: String,
+    val displayName: String?,
+    val profileImage: String?,
+    val isLive: Boolean,
+    val title: String?,
+    val viewerCount: Long?,
+    val category: String?,
+    val startedAtEpochMs: Long?,
+    val sourceUrl: String?,
+    val source: String?,
+    val sourceDisclosure: String?,
+    val lastCheckedAtEpochMs: Long
+)

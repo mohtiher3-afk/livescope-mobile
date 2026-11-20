@@ -1,8 +1,15 @@
 <resources>
     <string name="app_name">LiveScope</string>
-    <string name="recording_channel_name">تسجيل الشاشة</string>
-    <string name="recording_channel_description">إشعار ظاهر أثناء تسجيل الشاشة محليًا.</string>
-    <string name="recording_notification_title">LiveScope يسجل الشاشة</string>
-    <string name="recording_notification_text">اضغط لإدارة التسجيل أو أوقفه من هنا.</string>
-    <string name="stop_recording">إيقاف التسجيل</string>
+    <string name="recording_channel_name">Screen Recording</string>
+    <string name="recording_channel_description">Visible notification while screen is being recorded locally.</string>
+    <string name="recording_notification_title">LiveScope is recording</string>
+    <string name="recording_notification_text">Tap to manage or stop the recording.</string>
+    <string name="stop_recording">Stop Recording</string>
+    <string name="favorites_empty_title">No saved accounts</string>
+    <string name="favorites_empty_message">Search for a public creator and save them here for quick access.</string>
+    <string name="history_empty_title">No search history</string>
+    <string name="history_empty_message">Your recent live status checks will appear here.</string>
+    <string name="delete_recording">Delete recording</string>
+    <string name="clear_history">CLEAR HISTORY</string>
+    <string name="recordings_count_label">%d recordings</string>
 </resources>

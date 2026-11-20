@@ -62,3 +62,21 @@ interface RecordingDao {
     @Query("DELETE FROM screen_recordings WHERE id = :id")
     suspend fun delete(id: String)
 }
+
+@Dao
+interface CachedLiveStatusDao {
+    @Query("SELECT * FROM cached_live_status ORDER BY lastCheckedAtEpochMs DESC")
+    fun observeAll(): Flow<List<CachedLiveStatusEntity>>
+
+    @Query("SELECT * FROM cached_live_status WHERE username = :username LIMIT 1")
+    suspend fun get(username: String): CachedLiveStatusEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(item: CachedLiveStatusEntity)
+
+    @Query("DELETE FROM cached_live_status WHERE username = :username")
+    suspend fun delete(username: String)
+
+    @Query("DELETE FROM cached_live_status")
+    suspend fun clear()
+}

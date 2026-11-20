@@ -77,7 +77,22 @@ class HomeViewModel @Inject constructor(
                 _uiState.update { it.copy(query = validation.normalized, connectionState = ConnectionState.LOADING, errorMessage = null, favoriteSaved = false) }
                 repository.checkLive(validation.normalized).fold(
                     onSuccess = { status -> _uiState.update { it.copy(connectionState = ConnectionState.SUCCESS, result = status) } },
-                    onFailure = { error -> _uiState.update { it.copy(connectionState = ConnectionState.ERROR, errorMessage = error.toFriendlyMessage()) } }
+                    onFailure = { error ->
+                        // Watch LIVE without signing in, even offline: fall back to the last verified status
+                        // so a previously checked account still shows its cached LIVE state instead of an error.
+                        val cached = repository.getCachedLiveStatus(validation.normalized)
+                        if (cached != null) {
+                            _uiState.update {
+                                it.copy(
+                                    connectionState = ConnectionState.SUCCESS,
+                                    result = cached,
+                                    errorMessage = "Showing last verified status — ${error.toFriendlyMessage().lowercase()}."
+                                )
+                            }
+                        } else {
+                            _uiState.update { it.copy(connectionState = ConnectionState.ERROR, errorMessage = error.toFriendlyMessage()) }
+                        }
+                    }
                 )
             }
         }
@@ -115,15 +130,26 @@ class HistoryViewModel @Inject constructor(
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
-    private val preferencesRepository: PreferencesRepository
+    private val preferencesRepository: PreferencesRepository,
+    private val repository: LiveRepository
 ) : ViewModel() {
     val preferences: StateFlow<AppPreferences> = preferencesRepository.preferences
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppPreferences())
+    private val _clearCacheMessage = MutableStateFlow<String?>(null)
+    val clearCacheMessage: StateFlow<String?> = _clearCacheMessage.asStateFlow()
 
     fun setTheme(theme: ThemePreference) = viewModelScope.launch { preferencesRepository.setTheme(theme) }
     fun setDataSaver(enabled: Boolean) = viewModelScope.launch { preferencesRepository.setDataSaver(enabled) }
     fun setLanguage(language: String) = viewModelScope.launch { preferencesRepository.setLanguage(language) }
     fun setDynamicColor(enabled: Boolean) = viewModelScope.launch { preferencesRepository.setDynamicColor(enabled) }
+
+    fun clearCachedLiveStatus() = viewModelScope.launch {
+        runCatching { repository.clearAllCachedLiveStatus() }
+            .onSuccess { _clearCacheMessage.value = "Cached LIVE statuses cleared." }
+            .onFailure { _clearCacheMessage.value = "Could not clear cached LIVE statuses." }
+    }
+
+    fun consumeClearCacheMessage() { _clearCacheMessage.value = null }
 }
 
 private fun Throwable.toFriendlyMessage(): String = when ((this as? LiveScopeException)?.failure) {

@@ -12,6 +12,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -50,6 +51,7 @@ import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.RemoveCircleOutline
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.StarBorder
@@ -101,6 +103,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.MediaItem
 import androidx.media3.common.util.UnstableApi
@@ -111,6 +115,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import coil.compose.AsyncImage
+import androidx.compose.ui.res.stringResource
+import com.livescope.app.R
 import com.livescope.app.data.local.FavoriteAccountEntity
 import com.livescope.app.data.local.SearchHistoryEntity
 import com.livescope.app.domain.ConnectionState
@@ -234,7 +240,8 @@ fun LiveScopeApp(
             composable("tiktok-live/{username}") { backStack ->
                 TikTokLiveWebViewScreen(
                     username = backStack.arguments?.getString("username").orEmpty(),
-                    onBack = { navController.popBackStack() }
+                    onBack = { navController.popBackStack() },
+                    onRequestScreenCapture = onRequestScreenCapture
                 )
             }
         }
@@ -739,7 +746,7 @@ private fun HistoryScreen(onSearchAgain: (String) -> Unit, viewModel: HistoryVie
     val history by viewModel.history.collectAsStateWithLifecycle()
     if (history.isEmpty()) {
         ScreenColumn("History", "Recent availability checks stored on this device.") {
-            EmptyState("No recent searches", "Your searches will appear here.")
+            EmptyState(stringResource(R.string.history_empty_title), stringResource(R.string.history_empty_message))
         }
     } else {
         LazyColumn(

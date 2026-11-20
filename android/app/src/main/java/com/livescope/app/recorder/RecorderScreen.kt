@@ -1,11 +1,16 @@
 package com.livescope.app.recorder
 
+import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.text.format.Formatter
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -14,15 +19,20 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ScreenShare
 import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MicOff
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.AlertDialog
@@ -30,16 +40,23 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -47,14 +64,25 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import com.livescope.app.R
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.media3.common.MediaItem
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.ui.PlayerView
 import com.livescope.app.data.local.RecordingEntity
+import java.io.File
 
 @Composable
 fun RecorderScreen(
@@ -69,65 +97,107 @@ fun RecorderScreen(
     var showSetup by rememberSaveable { mutableStateOf(!state.telegramConfigured) }
     var showRecordingDisclosure by rememberSaveable { mutableStateOf(false) }
 
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-        item {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 18.dp)) {
-                Text("Screen recorder", style = MaterialTheme.typography.headlineLarge)
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    "Record only what you are allowed to capture. Each session needs Android approval.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+    val playingRecording = remember(state.playingRecordingId, state.recordings) {
+        state.recordings.firstOrNull { it.id == state.playingRecordingId }
+    }
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        TabRow(
+            selectedTabIndex = state.selectedTab.ordinal,
+            containerColor = MaterialTheme.colorScheme.surface
+        ) {
+            Tab(
+                selected = state.selectedTab == RecorderTab.Record,
+                onClick = { viewModel.selectTab(RecorderTab.Record) },
+                text = { Text("تسجيل جديد (Record)") }
+            )
+            Tab(
+                selected = state.selectedTab == RecorderTab.Playback,
+                onClick = { viewModel.selectTab(RecorderTab.Playback) },
+                text = { Text("المسجلات (${state.recordings.size})") }
+            )
+        }
+
+        when (state.selectedTab) {
+            RecorderTab.Record -> {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    item {
+                        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 18.dp)) {
+                            Text("مسجل الشاشة الداخلي", style = MaterialTheme.typography.headlineLarge)
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                "تسجيل فوري بجودة عالية للأحداث والبثوث بدون مغادرة التطبيق.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                    item {
+                        RecorderHero(
+                            isRecording = state.isRecording,
+                            includeMicrophone = includeMicrophone,
+                            onMicrophoneChange = { includeMicrophone = it },
+                            onStart = { showRecordingDisclosure = true },
+                            onStop = { context.startService(ScreenRecordingService.stopIntent(context)) }
+                        )
+                    }
+                    item { PrivacyNotice() }
+                    item {
+                        TelegramSetupSurface(
+                            configured = state.telegramConfigured,
+                            expanded = showSetup,
+                            botToken = botToken,
+                            chatId = chatId,
+                            message = state.configurationMessage,
+                            onToggle = { showSetup = !showSetup },
+                            onTokenChange = { botToken = it },
+                            onChatIdChange = { chatId = it },
+                            onSave = {
+                                viewModel.saveTelegramConfig(botToken, chatId)
+                                botToken = ""
+                                chatId = ""
+                                showSetup = false
+                            },
+                            onClear = viewModel::removeTelegramConfig
+                        )
+                    }
+                    item { Spacer(Modifier.height(20.dp)) }
+                }
+            }
+            RecorderTab.Playback -> {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    item {
+                        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp)) {
+                            Text("التسجيلات المحفوظة", style = MaterialTheme.typography.headlineMedium)
+                            Text(
+                                "شاهد جميع تسجيلات البث مباشرة من داخل التطبيق.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                    if (state.recordings.isEmpty()) {
+                        item { EmptyRecordingState() }
+                    } else {
+                        items(state.recordings, key = { it.id }) { item ->
+                            RecordingItem(
+                                item = item,
+                                onPlay = { viewModel.playRecording(item.id) },
+                                onRetry = { viewModel.retryUpload(item.id) },
+                                onDelete = { viewModel.deleteRecording(item.id) }
+                            )
+                        }
+                    }
+                    item { Spacer(Modifier.height(20.dp)) }
+                }
             }
         }
-        item {
-            RecorderHero(
-                isRecording = state.isRecording,
-                includeMicrophone = includeMicrophone,
-                onMicrophoneChange = { includeMicrophone = it },
-                onStart = { showRecordingDisclosure = true },
-                onStop = { context.startService(ScreenRecordingService.stopIntent(context)) }
-            )
-        }
-        item { PrivacyNotice() }
-        item {
-            TelegramSetupSurface(
-                configured = state.telegramConfigured,
-                expanded = showSetup,
-                botToken = botToken,
-                chatId = chatId,
-                message = state.configurationMessage,
-                onToggle = { showSetup = !showSetup },
-                onTokenChange = { botToken = it },
-                onChatIdChange = { chatId = it },
-                onSave = {
-                    viewModel.saveTelegramConfig(botToken, chatId)
-                    botToken = ""
-                    chatId = ""
-                    showSetup = false
-                },
-                onClear = viewModel::removeTelegramConfig
-            )
-        }
-        item {
-            Text(
-                "Local recordings",
-                modifier = Modifier.padding(horizontal = 20.dp),
-                style = MaterialTheme.typography.titleLarge
-            )
-        }
-        if (state.recordings.isEmpty()) {
-            item { EmptyRecordingState() }
-        } else {
-            items(state.recordings, key = { it.id }) { item ->
-                RecordingItem(item = item, onRetry = { viewModel.retryUpload(item.id) })
-            }
-        }
-        item { Spacer(Modifier.height(20.dp)) }
     }
 
     if (showRecordingDisclosure) {
@@ -139,6 +209,13 @@ fun RecorderScreen(
                 showRecordingDisclosure = false
                 onRequestScreenCapture(includeMicrophone)
             }
+        )
+    }
+
+    if (playingRecording != null) {
+        LocalVideoPlayerDialog(
+            recording = playingRecording,
+            onDismiss = { viewModel.stopPlayback() }
         )
     }
 }
@@ -166,7 +243,7 @@ private fun RecorderHero(
                     color = if (isRecording) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(52.dp)
                 ) {
-                    androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
+                    Box(contentAlignment = Alignment.Center) {
                         Icon(
                             if (isRecording) Icons.Default.StopCircle else Icons.AutoMirrored.Filled.ScreenShare,
                             contentDescription = null,
@@ -178,13 +255,13 @@ private fun RecorderHero(
                 Spacer(Modifier.size(14.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
-                        if (isRecording) "Recording is active" else "Ready for a local recording",
+                        if (isRecording) "التسجيل قيد التشغيل حاليًا" else "جاهز لبدء التسجيل الداخلي",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.ExtraBold
                     )
                     Text(
-                        if (isRecording) "A persistent notification and Android indicator remain visible until you stop."
-                        else "Android will ask what screen or app you want to share before recording starts.",
+                        if (isRecording) "يمكنك إيقاف التسجيل في أي وقت من هنا أو من شريط الإشعارات."
+                        else "سيطلب النظام موافقتك لبدء تسجيل الشاشة بجودة عالية.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = onContainer.copy(alpha = 0.8f)
                     )
@@ -194,8 +271,8 @@ private fun RecorderHero(
                 Icon(if (includeMicrophone) Icons.Default.Mic else Icons.Default.MicOff, null)
                 Spacer(Modifier.size(10.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("Include microphone audio", style = MaterialTheme.typography.titleMedium)
-                    Text("Optional. Internal app audio and DRM-protected content are not promised.", style = MaterialTheme.typography.bodySmall, color = onContainer.copy(alpha = 0.76f))
+                    Text("تضمين صوت الميكروفون", style = MaterialTheme.typography.titleMedium)
+                    Text("سجل تعليقك الصوتي بجانب صوت البث.", style = MaterialTheme.typography.bodySmall, color = onContainer.copy(alpha = 0.76f))
                 }
                 Switch(checked = includeMicrophone, onCheckedChange = onMicrophoneChange, enabled = !isRecording)
             }
@@ -210,7 +287,7 @@ private fun RecorderHero(
             ) {
                 Icon(if (isRecording) Icons.Default.StopCircle else Icons.AutoMirrored.Filled.ScreenShare, null)
                 Spacer(Modifier.size(10.dp))
-                Text(if (isRecording) "STOP & QUEUE BACKUP" else "REVIEW & REQUEST RECORDING", style = MaterialTheme.typography.labelLarge)
+                Text(if (isRecording) "إيقاف التسجيل وحفظ الفيديو" else "بدء تسجيل البث", style = MaterialTheme.typography.labelLarge)
             }
         }
     }
@@ -226,26 +303,25 @@ private fun RecordingDisclosureDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(Icons.Default.WarningAmber, contentDescription = null) },
-        title = { Text("Before you record") },
+        title = { Text("بدء تسجيل الشاشة") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("LiveScope will ask Android to let you choose the screen or app to capture. Recording starts only after you approve Android's system prompt.")
+                Text("سيقوم التطبيق بالتقاط شاشة البث وحفظها بجودة MP4 على هاتفك محليًا.")
                 Text(
-                    if (includeMicrophone) "Microphone audio is selected. Android will request microphone permission if it is not already granted."
-                    else "Microphone audio is not selected for this recording."
+                    if (includeMicrophone) "تم تفعيل تسجيل الميكروفون."
+                    else "تسجيل الفيديو بدون ميكروفون."
                 )
                 Text(
-                    if (telegramConfigured) "The recording is saved on this device first and may then be uploaded to the Telegram destination you configured."
-                    else "The recording is saved on this device. It is not uploaded unless you later configure Telegram backup."
+                    if (telegramConfigured) "سيتم حفظ الفيديو محليًا ثم نسخه احتياطيًا إلى تيليجرام تلقائيًا."
+                    else "سيتم حفظ الفيديو على الجهاز فقط في مجلد Movies/LiveScope."
                 )
-                Text("Record only content you have permission to capture and share.", fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("CANCEL") }
+            TextButton(onClick = onDismiss) { Text("إلغاء") }
         },
         confirmButton = {
-            Button(onClick = onContinue) { Text("CONTINUE TO ANDROID APPROVAL") }
+            Button(onClick = onContinue) { Text("موافق والبدء") }
         }
     )
 }
@@ -262,7 +338,7 @@ private fun PrivacyNotice() {
             Icon(Icons.Default.Lock, null, modifier = Modifier.size(24.dp))
             Spacer(Modifier.size(12.dp))
             Text(
-                "The app does not start hidden recordings. You approve every session, and every recording is saved locally before any optional Telegram upload.",
+                "تسجيل داخلي آمن: يتم تخزين الفيديوهات مباشرة على جهازك دون أي طرف ثالث.",
                 style = MaterialTheme.typography.bodyMedium
             )
         }
@@ -291,40 +367,39 @@ private fun TelegramSetupSurface(
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.size(40.dp)) {
-                    androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
+                    Box(contentAlignment = Alignment.Center) {
                         Icon(Icons.AutoMirrored.Filled.Send, null, tint = MaterialTheme.colorScheme.onSecondaryContainer)
                     }
                 }
                 Spacer(Modifier.size(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("Telegram automatic backup", style = MaterialTheme.typography.titleLarge)
+                    Text("النسخ الاحتياطي إلى تيليجرام", style = MaterialTheme.typography.titleLarge)
                     Text(
-                        if (configured) "Configured securely on this device." else "Configure your own bot and destination before automatic uploads can start.",
+                        if (configured) "مُهيأ ومشفر على هذا الجهاز." else "إرسال التسجيلات تلقائيًا لقناتك أو بوتك الخاص.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                IconButton(onClick = onToggle) { Icon(Icons.Default.Settings, "Open Telegram setup") }
+                IconButton(onClick = onToggle) { Icon(Icons.Default.Settings, "إعدادات تيليجرام") }
             }
             if (expanded) {
                 OutlinedTextField(
                     value = botToken,
                     onValueChange = onTokenChange,
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Bot token") },
+                    label = { Text("رمز البوت (Bot token)") },
                     placeholder = { Text("123456:ABC-DEF...") },
                     visualTransformation = PasswordVisualTransformation(),
                     singleLine = true,
-                    supportingText = { Text("Stored encrypted with Android Keystore. Never share this token with others.") }
+                    supportingText = { Text("يُحفظ مشفرًا عبر Android Keystore.") }
                 )
                 OutlinedTextField(
                     value = chatId,
                     onValueChange = onChatIdChange,
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Chat ID or channel @username") },
-                    placeholder = { Text("-100… or @your_channel") },
-                    singleLine = true,
-                    supportingText = { Text("For a channel, add your bot and give it permission to post.") }
+                    label = { Text("معرّف المحادثة أو القناة (Chat ID)") },
+                    placeholder = { Text("-100… أو @channel") },
+                    singleLine = true
                 )
                 Button(
                     onClick = onSave,
@@ -334,12 +409,12 @@ private fun TelegramSetupSurface(
                 ) {
                     Icon(Icons.Default.Lock, null)
                     Spacer(Modifier.size(8.dp))
-                    Text("SAVE ENCRYPTED BACKUP SETTINGS")
+                    Text("حفظ إعدادات تيليجرام")
                 }
             }
             if (configured) {
                 OutlinedButton(onClick = onClear, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium) {
-                    Text("REMOVE TELEGRAM CONFIGURATION")
+                    Text("حذف إعدادات تيليجرام")
                 }
             }
             message?.let {
@@ -360,74 +435,135 @@ private fun EmptyRecordingState() {
             Icon(Icons.Default.CloudUpload, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.size(12.dp))
             Column {
-                Text("No recordings yet", style = MaterialTheme.typography.titleMedium)
-                Text("Finished recordings will appear here and upload automatically when Telegram backup is configured.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("لا توجد تسجيلات حتى الآن", style = MaterialTheme.typography.titleMedium)
+                Text("عندما تبدأ بتسجيل أي بث مباشر، ستظهر جميع الفيديوهات هنا لتشغيلها.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
 }
 
 @Composable
-private fun RecordingItem(item: RecordingEntity, onRetry: () -> Unit) {
+private fun RecordingItem(
+    item: RecordingEntity,
+    onPlay: () -> Unit,
+    onRetry: () -> Unit,
+    onDelete: () -> Unit
+) {
     val context = LocalContext.current
-    val statusColor = when (item.uploadState) {
-        UploadState.UPLOADED -> MaterialTheme.colorScheme.tertiaryContainer
-        UploadState.FAILED -> MaterialTheme.colorScheme.errorContainer
-        UploadState.UPLOADING, UploadState.QUEUED -> MaterialTheme.colorScheme.secondaryContainer
-        else -> MaterialTheme.colorScheme.surfaceVariant
-    }
-    val onStatusColor = when (item.uploadState) {
-        UploadState.UPLOADED -> MaterialTheme.colorScheme.onTertiaryContainer
-        UploadState.FAILED -> MaterialTheme.colorScheme.onErrorContainer
-        UploadState.UPLOADING, UploadState.QUEUED -> MaterialTheme.colorScheme.onSecondaryContainer
-        else -> MaterialTheme.colorScheme.onSurfaceVariant
-    }
     Card(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Surface(shape = CircleShape, color = statusColor, modifier = Modifier.size(42.dp)) {
-                androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        when (item.uploadState) {
-                            UploadState.UPLOADED -> Icons.Default.CloudUpload
-                            UploadState.FAILED -> Icons.Default.WarningAmber
-                            else -> Icons.AutoMirrored.Filled.Send
-                        },
-                        null,
-                        tint = onStatusColor
-                    )
-                }
+            IconButton(
+                onClick = onPlay,
+                modifier = Modifier
+                    .size(46.dp)
+                    .background(MaterialTheme.colorScheme.primaryContainer, CircleShape)
+            ) {
+                Icon(
+                    Icons.Default.PlayArrow,
+                    contentDescription = "تشغيل التسجيل",
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer
+                )
             }
             Spacer(Modifier.size(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(item.displayName, style = MaterialTheme.typography.titleMedium, maxLines = 1)
                 Text(
-                    "${Formatter.formatFileSize(context, item.sizeBytes)} · ${formatDuration(item.durationMs)} · ${if (item.includeMicrophone) "Mic" else "Video only"}",
+                    "${Formatter.formatFileSize(context, item.sizeBytes)} · ${formatDuration(item.durationMs)} · ${if (item.includeMicrophone) "ميكروفون + فيديو" else "فيديو فقط"}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
                     uploadLabel(item.uploadState, item.errorMessage),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = onStatusColor
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
             if (item.uploadState == UploadState.FAILED || item.uploadState == UploadState.LOCAL) {
-                IconButton(onClick = onRetry) { Icon(Icons.Default.Refresh, "Retry upload") }
+                IconButton(onClick = onRetry) { Icon(Icons.Default.Refresh, "إعادة المحاولة") }
+            }
+            IconButton(onClick = onDelete) { Icon(Icons.Default.DeleteOutline, contentDescription = stringResource(R.string.delete_recording)) }
+        }
+    }
+}
+
+@androidx.annotation.OptIn(markerClass = [UnstableApi::class])
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun LocalVideoPlayerDialog(
+    recording: RecordingEntity,
+    onDismiss: () -> Unit
+) {
+    val context = LocalContext.current
+    val videoUri = remember(recording.fileUri) { Uri.parse(recording.fileUri) }
+
+    val player = remember(videoUri) {
+        ExoPlayer.Builder(context).build().apply {
+            setMediaItem(MediaItem.fromUri(videoUri))
+            prepare()
+            playWhenReady = true
+        }
+    }
+
+    DisposableEffect(player) {
+        onDispose { player.release() }
+    }
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Scaffold(
+            topBar = {
+                CenterAlignedTopAppBar(
+                    title = { Text(recording.displayName, maxLines = 1) },
+                    navigationIcon = {
+                        IconButton(onClick = onDismiss) {
+                            Icon(Icons.Default.Close, contentDescription = "إغلاق")
+                        }
+                    },
+                    colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                        containerColor = Color.Black,
+                        titleContentColor = Color.White,
+                        navigationIconContentColor = Color.White
+                    )
+                )
+            },
+            containerColor = Color.Black
+        ) { padding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .background(Color.Black),
+                contentAlignment = Alignment.Center
+            ) {
+                AndroidView(
+                    factory = { ctx ->
+                        PlayerView(ctx).apply {
+                            this.player = player
+                            useController = true
+                            setShowNextButton(false)
+                            setShowPreviousButton(false)
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth().aspectRatio(9f / 16f)
+                )
             }
         }
     }
 }
 
 private fun uploadLabel(state: String, error: String?): String = when (state) {
-    UploadState.UPLOADED -> "Uploaded to Telegram"
-    UploadState.UPLOADING -> "Uploading securely…"
-    UploadState.QUEUED -> error ?: "Queued for upload"
-    UploadState.FAILED -> error ?: "Upload failed"
-    else -> error ?: "Saved locally"
+    UploadState.UPLOADED -> "تم الرفع إلى تيليجرام"
+    UploadState.UPLOADING -> "جارٍ الرفع..."
+    UploadState.QUEUED -> error ?: "في قائمة الانتظار"
+    UploadState.FAILED -> error ?: "فشل الرفع"
+    else -> error ?: "محفوظ محليًا على الجهاز"
 }
 
 private fun formatDuration(durationMs: Long): String {

@@ -7,6 +7,8 @@ import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFact
 import com.livescope.app.BuildConfig
 import com.livescope.app.data.DefaultLiveRepository
 import com.livescope.app.data.LiveRepository
+import com.livescope.app.util.LiveStatusCache
+import com.livescope.app.data.PreferencesRepository
 import com.livescope.app.data.local.LiveScopeDatabase
 import com.livescope.app.data.local.LiveScopeDatabaseMigrations
 import com.livescope.app.data.remote.LiveScopeApi
@@ -46,7 +48,11 @@ object AppModule {
     @Provides fun provideHistoryDao(database: LiveScopeDatabase) = database.searchHistoryDao()
     @Provides fun provideNotificationPreferenceDao(database: LiveScopeDatabase) = database.notificationPreferenceDao()
     @Provides fun provideRecordingDao(database: LiveScopeDatabase) = database.recordingDao()
+    @Provides fun provideCachedLiveStatusDao(database: LiveScopeDatabase) = database.cachedLiveStatusDao()
     @Provides fun provideDataStore(@ApplicationContext context: Context) = context.dataStore
+
+    @Provides @Singleton
+    fun provideLiveStatusCache(): LiveStatusCache = LiveStatusCache()
 
     @Provides @Singleton
     fun provideApi(): LiveScopeApi {

@@ -39,7 +39,13 @@ jobs:
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
-          test -n "$ANDROID_KEYSTORE_BASE64"
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "##[error] ANDROID_KEYSTORE_BASE64 secret is missing."
+            echo "Set it in Settings → Secrets and variables → Actions (repository scope)."
+            echo "Value: base64 of android/livescope-release.jks, e.g.:"
+            echo "  base64 -w0 android/livescope-release.jks"
+            exit 1
+          fi
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/livescope-release.jks"
           chmod 600 "$RUNNER_TEMP/livescope-release.jks"
 
